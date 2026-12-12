@@ -80,3 +80,4 @@
 - **Спасибо [zxcvbn](https://github.com/dropbox/zxcvbn)**
 - **А также [HIBP](https://haveibeenpwned.com/Passwords)**
 ## С любовью, passwords-tools
+Ссылка на сайт [здесь](https://sizntvr.github.io/passwords-tools-site/)
