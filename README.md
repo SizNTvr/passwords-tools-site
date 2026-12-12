@@ -44,10 +44,40 @@
 исходный текст и снимается блокировка.
 
 ## Вёрстка и дизайн
+Сайт выполнен в минималистичном стиле. Шрифт - Inter, для паролей - Monospase, размером 18px. `<header>` - **sticky**, там же находится и `<nav>` с кнопкой для
+тёмной темы. Тема хранится в `local_storage`, при первом заходе применяется системня тема. На телефонах всё перестраивается в колонку.
 
-## Копирование
+#### Цвета светлой темы:
+
+    --background: #F8FAFC;
+    --card: #FFFFFF;
+    --card-hover: rgba(255, 255, 255, 0.80);
+    --border: #E2E8F0;
+    --captions: #1E293B;
+    --explanations: #64748B;
+    --akcent: #3B82F6;
+    --ink: #0F172A;
+
+
+#### Цвета тёмной темы:
+
+    --background: #0B1220;
+    --card-hover: rgba(11, 18, 32, 0.8);
+    --card: #121B2E;
+    --border: #27364F;
+    --captions: #E2E8F0;
+    --explanations: #94A3B8;
+    --akcent: #60A5FA;
+    --ink: #F8FAFC;
+
+    
+### Копирование
 `copy_button.js` — `IIFE` с двумя `bindCopyButton(buttonId, sourceId)` для кнопок копирования пароля и фразы: берёт `textContent` из output-элемента и trim-ит, 
 пустой текст даёт фидбек *«Пароля нет!»* с классом `.fail`; копирование идёт через `navigator.clipboard.writeText` в **secure context** с фолбэком на скрытую 
 `textarea + document.execCommand('copy')`, после чего кнопка на *1500 мс* получает класс `.copied/.fail`, текст *«Скопировано»/«Ошибка»* и `disabled`, а таймер 
 (`clearTimeout` при повторном клике) возвращает исходный текст и снимает блокировку; повторные клики во время фидбека игнорируются.
+
+## Благодарности
+- **Спасибо [zxcvbn](https://github.com/dropbox/zxcvbn)**
+- **А так же [HIPB](https://haveibeenpwned.com/Passwords)**
 
