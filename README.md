@@ -77,6 +77,6 @@
 (`clearTimeout` при повторном клике) возвращает исходный текст и снимает блокировку; повторные клики во время фидбека игнорируются.
 
 ## Благодарности
-- **Спасибо [zxcvbn](https://github.com/dropbox/zxcvbn)**
-- **А также [HIBP](https://haveibeenpwned.com/Passwords)**
+< - **Спасибо [zxcvbn](https://github.com/dropbox/zxcvbn)**
+< - **А также [HIBP](https://haveibeenpwned.com/Passwords)**
 ## С любовью, passwords-tools
