@@ -744,7 +744,7 @@ html {
     background-color: var(--card-hover);
 }
 
-[data-theme="dark"] #strenght-bar:hover {
+[data-theme="dark"] #strenght_bar:hover {
     background-color: var(--card-hover);
 }
 

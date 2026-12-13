@@ -113,7 +113,7 @@
 
     function formatAttemptsCount(attempts) {
         if (!isFinite(attempts)) return 'Пароль невозможно взломать'
-        if (attempts > 10e24) return 'Пароль невозможно взломать'
+        if (attempts > 1e25) return 'Пароль невозможно взломать'
         return formatLargeAttemptsNumber(attempts)
     }
 
