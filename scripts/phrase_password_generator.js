@@ -2,6 +2,7 @@
 (() => {
     const phraseGenerateButton = document.getElementById('phrase_password_generator_start')
     const wordCountInput = document.getElementById('phrase_password_generator_input')
+    const phrasesCount = document.getElementById('phrase_password_generator_count')
     const phraseOutputElement = document.getElementById('phrase_password_generator_output')
     const phraseClearButton = document.getElementById('phrase_passwords_generator_clear')
 
@@ -21,14 +22,14 @@
         '?', '/'
     ]
 
-    const BLACK_LIST = [1234, 1111, 0, 1342, 1212, 
+    const BLACK_LIST = [1234, 1111, 0, 1, 1342, 1212, 
     2222, 4444, 1122, 1986, 2020, 7777, 5555, 1989, 
     9999, 6969, 2004, 1010, 4321, 6666, 1984, 1987, 
     1985, 8888, 2000, 1980, 1988, 1982, 2580, 1313, 
     1990, 1991, 1983, 1978, 1979, 1995, 1994, 1977, 
     1981, 3333, 1975, 2005, 1993, 1976, 1996, 2002, 
     1973, 2486, 1998, 1974]
-    
+
     let cachedWordList = null
 
     wordCountInput.addEventListener('keydown', (event) => {
@@ -107,13 +108,14 @@
             let randomInt
             passphraseParts.push(capitalize(pickRandomItem(wordList)))
             do {
-                randomInt = passphraseParts.push(getRandomInt(10000))
-            } while (!(randomInt in BLACK_LIST));
+                randomInt = getRandomInt(10000)
+            } while ((BLACK_LIST.includes(randomInt)));
             
+            passphraseParts.push(String(randomInt))
             passphraseParts.push(pickRandomItem(SEPARATORS))
             passphraseParts.push(pickRandomItem(wordList))
 
-            if (wordCount != 1 && passwordsCount !== wordCount) {
+            if (wordCount !== 1 && passwordsCount !== wordCount - 1) {
                 passphraseParts.push(getRandomInt(10))
             }
         }
@@ -133,8 +135,13 @@
         renderPassphrase('Генерация…')
 
         try {
-            const passphrase = await buildPassphrase(wordCountInput.value)
-            renderPassphrase(passphrase)
+            let countPassphrase = Number(phrasesCount.value)
+            let passphrases = ''
+            for(let i = 0; i < countPassphrase; i++) {
+                let passphrase = await buildPassphrase(wordCountInput.value)
+                passphrases += passphrase + '\n'
+                renderPassphrase(passphrases)
+            }
         } catch (error) {
             console.error(error)
             renderPassphrase('')
