@@ -247,6 +247,5 @@
     }
 
     checkButton.addEventListener('click', checkPasswordStrength)
-    // Обработчик «Очистить» регистрируется ровно один раз.
     clearButton.addEventListener('click', resetAll)
 })()

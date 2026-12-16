@@ -1,4 +1,3 @@
-
 (() => {
     const phraseGenerateButton = document.getElementById('phrase_password_generator_start')
     const wordCountInput = document.getElementById('phrase_password_generator_input')
