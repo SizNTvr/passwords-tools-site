@@ -28,6 +28,15 @@
         })
     }
 
+    if (passwordCountInput) {
+        passwordCountInput.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter') {
+                event.preventDefault()
+                if (generateButton) generateButton.click()
+            }
+        })
+    }
+
     function initPasswordGenerator() {
         if (!generateButton) return
 
@@ -58,19 +67,22 @@
             ].filter(Boolean).length
 
             if (selectedTypeCount === 0) {
-                alert('Выберите хотя бы один тип символов!')
-                passwordOutputElement.textContent = ''
+                clearPasswordGeneratorFields()
+                passwordOutputElement.textContent = 'Выберите хотя бы один тип символов!'
                 return
             }
 
             if (passwordLength < selectedTypeCount) {
-                alert('Длина пароля не может быть меньше количества выбранных типов символов!')
+                clearPasswordGeneratorFields()
+                passwordOutputElement.textContent = 'Длина пароля не может быть меньше количества выбранных типов символов!'
                 return
             }
-
-            // ИСПРАВЛЕНО: читаем количество заново при каждом клике
             let passwordCount = Number(passwordCountInput.value.trim())
-            if (!Number.isInteger(passwordCount) || passwordCount < 1) passwordCount = 1
+            if (!Number.isInteger(passwordCount) || passwordCount <= 0) {
+                clearPasswordGeneratorFields()
+                passwordOutputElement.textContent = 'Введите целое число больше 0!'
+                return
+            }
             passwordCount = Math.min(passwordCount, 100)
 
             function getSecureRandomIndex(max) {

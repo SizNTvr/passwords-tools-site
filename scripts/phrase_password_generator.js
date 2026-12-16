@@ -40,6 +40,13 @@
         }
     })
 
+    phrasesCount.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+            event.preventDefault()
+            phraseGenerateButton.click()
+        }
+    })
+
     async function loadWordList() {
         if (cachedWordList) return cachedWordList
 
