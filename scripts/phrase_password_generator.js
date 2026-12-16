@@ -1,20 +1,22 @@
-(() => {
+    import { textError } from './assets.js';
+
     const phraseGenerateButton = document.getElementById('phrase_password_generator_start')
     const wordCountInput = document.getElementById('phrase_password_generator_input')
     const phraseCountInput = document.getElementById('phrase_password_generator_count')
     const phraseOutputElement = document.getElementById('phrase_password_generator_output')
     const phraseClearButton = document.getElementById('phrase_passwords_generator_clear')
 
-    function resetAll(err) {
-        wordCountInput.value = '1'
-        phraseOutputElement.textContent = err
-        phraseCountInput.value = '1'
-        phraseOutputElement.classList.remove('appear')
-        void phraseOutputElement.offsetWidth
-        phraseOutputElement.classList.add('appear')
+    function showError(err) {
+        textError(err, {
+            output: phraseOutputElement,
+            inputs: [
+                { element: wordCountInput, value: '1' },
+                { element: phraseCountInput, value: '1' }
+            ]
+        })
     }
 
-    phraseClearButton.addEventListener('click', resetAll)
+    phraseClearButton.addEventListener('click', () => showError(''))
 
     const MIN_WORD_COUNT = 1
     const MAX_WORD_COUNT = 16
@@ -53,7 +55,7 @@
         if (cachedWordList) return cachedWordList
 
         const response = await fetch('./scripts/eff_large_wordlist.txt')
-        if (!response.ok) resetAll('Не удалось загрузить словарь')
+        if (!response.ok) showError('Не удалось загрузить словарь')
 
         const raw = await response.text()
         const wordList = raw
@@ -67,7 +69,7 @@
             .filter(Boolean)
 
         if (wordList.length !== 7776) {
-            resetAll(`Словарь имеет неверный формат, получено ${wordList.length} слов`)
+            showError(`Словарь имеет неверный формат, получено ${wordList.length} слов`)
         }
 
         cachedWordList = wordList
@@ -75,7 +77,7 @@
     }
     function getSecureRandomInt(max) {
         if (!Number.isFinite(max) || max <= 0) {
-            resetAll('getSecureRandomInt: max должен быть > 0')
+            showError('getSecureRandomInt: max должен быть > 0')
             return
         }
 
@@ -98,7 +100,7 @@
         const wordCount = Number(rawValue)
 
         if (!Number.isInteger(wordCount) || wordCount < MIN_WORD_COUNT || wordCount > MAX_WORD_COUNT) {
-            resetAll(`Количество слов может быть только целым числом от ${MIN_WORD_COUNT} до ${MAX_WORD_COUNT}`)
+            showError(`Количество слов может быть только целым числом от ${MIN_WORD_COUNT} до ${MAX_WORD_COUNT}`)
             return
         }
 
@@ -149,7 +151,7 @@
             let passphrases = ''
 
             if (phraseCount <= 0 || !isFinite(phraseCount)) {
-                resetAll('Введите целое число от 0')
+                showError('Введите целое число больше 0')
                 return
             }
 
@@ -160,9 +162,8 @@
             }
         } catch (error) {
             console.error(error)
-            renderPassphrase('')
+            showError(error)
         } finally {
             phraseGenerateButton.disabled = false
         }
     })
-})()

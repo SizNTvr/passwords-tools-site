@@ -1,14 +1,18 @@
-function textError(err, file) {
-    if (file == 'password') {
 
+export function textError(err, { output, inputs = [], resetValue = '1', reset } = {}) {
+    for (const item of inputs) {
+        if (item instanceof HTMLElement) {
+               item.value = resetValue;
+        } else if (item.element) {
+            item.element.value = item.value !== undefined ? item.value : resetValue;
+        }
     }
-    if (file == 'phrase') {
-        phrasesCount.value = '1'
-        wordCountInput.value = '1'
-    }
-    
-    phraseOutputElement.textContent = err
-    phraseOutputElement.classList.remove('appear')
-    void phraseOutputElement.offsetWidth
-    phraseOutputElement.classList.add('appear')
+
+
+    if (!output) return;
+
+    output.textContent = err;
+    output.classList.remove('appear');
+    void output.offsetWidth;
+    output.classList.add('appear');
 }
