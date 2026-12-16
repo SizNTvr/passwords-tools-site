@@ -2,7 +2,7 @@
 
 Веб-сервис с набором инструментов для работы с паролями: генерация, проверка стойкости и проверка на утечки.
 
-Сайт: [sizntvr.github.io/passwords-tools-site](sizntvr.github.io/passwords-tools-site)
+Сайт: [sizntvr.github.io/passwords-tools-site](https://sizntvr.github.io/passwords-tools-site/)
 
 ## Возможности
 
