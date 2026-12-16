@@ -9,6 +9,7 @@
     function clearPhraseGeneratorFields() {
         wordCountInput.value = ''
         phraseOutputElement.textContent = ''
+        phrasesCount.value = ''
     }
 
     phraseClearButton.addEventListener('click', clearPhraseGeneratorFields)
@@ -137,6 +138,12 @@
         try {
             let countPassphrase = Number(phrasesCount.value)
             let passphrases = ''
+
+            if (countPassphrase <= 0 || !isFinite(countPassphrase)) {
+                phraseOutputElement.textContent = 'Введите целое число от 0'
+                return
+            }
+
             for(let i = 0; i < countPassphrase; i++) {
                 let passphrase = await buildPassphrase(wordCountInput.value)
                 passphrases += passphrase + '\n'
