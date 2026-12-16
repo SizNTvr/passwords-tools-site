@@ -1,4 +1,4 @@
-import { textError } from './assets.js'
+import { textError, inputWithEnter } from './assets.js'
 
 const breachOutputElement = document.getElementById('breach_check_output')
 const checkButton = document.getElementById('check_breach_start')
@@ -75,12 +75,7 @@ async function checkPasswordBreach(passwordValue) {
     renderBreachResult(false, 0)
 }
 
-passwordInput.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter') {
-        event.preventDefault()
-        checkButton.click()
-    }
-})
+inputWithEnter(passwordInput, checkButton)
 
 checkButton.addEventListener('click', async () => {
     if (checkButton.disabled) return

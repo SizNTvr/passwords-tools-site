@@ -36,3 +36,12 @@ export function randomizer(max) {
 export function pickItem(items) {
     return items[randomizer(items.length)];
 }
+
+export function inputWithEnter(input, button) {
+    input.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter') {
+            event.preventDefault()
+            button.click()
+        }
+    })
+}

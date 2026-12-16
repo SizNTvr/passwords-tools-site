@@ -1,4 +1,4 @@
-import { textError, randomizer, pickItem } from './assets.js'
+import { textError, randomizer, pickItem, inputWithEnter } from './assets.js'
 
 const phraseGenerateButton = document.getElementById('phrase_password_generator_start')
 const wordCountInput = document.getElementById('phrase_password_generator_input')
@@ -37,19 +37,8 @@ const BLACK_LIST = [1234, 1111, 0, 1, 1342, 1212,
 
 let cachedWordList = null
 
-wordCountInput.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter') {
-        event.preventDefault()
-        phraseGenerateButton.click()
-    }
-})
-
-phraseCountInput.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter') {
-        event.preventDefault()
-        phraseGenerateButton.click()
-    }
-})
+inputWithEnter(wordCountInput, phraseGenerateButton)
+inputWithEnter(phraseCountInput, phraseGenerateButton)
 
 async function loadWordList() {
     if (cachedWordList) return cachedWordList

@@ -1,4 +1,4 @@
-import { textError, randomizer } from './assets.js'
+import { textError, randomizer, inputWithEnter } from './assets.js'
 
 const passwordOutputElement = document.getElementById('password_generator_output')
 const passwordLengthInput = document.getElementById('password_generator_input')
@@ -14,23 +14,8 @@ if (passwordClearButton) {
     passwordClearButton.addEventListener('click', () => showError(''))
 }
 
-if (passwordLengthInput) {
-    passwordLengthInput.addEventListener('keydown', (event) => {
-        if (event.key === 'Enter') {
-            event.preventDefault()
-            if (generateButton) generateButton.click()
-        }
-    })
-}
-
-if (passwordCountInput) {
-    passwordCountInput.addEventListener('keydown', (event) => {
-        if (event.key === 'Enter') {
-            event.preventDefault()
-            if (generateButton) generateButton.click()
-        }
-    })
-}
+inputWithEnter(passwordLengthInput, generateButton)
+inputWithEnter(passwordCountInput, generateButton)
 
 function showError(err) {
     textError(err, {
@@ -84,7 +69,7 @@ function initPasswordGenerator() {
             showError('Введите целое число больше 0!')
             return
         }
-        passwordCount = Math.min(passwordCount, 100)
+        passwordCount = Math.min(passwordCount, 500)
 
         const LOWERCASE_VARIANTS = [
             'abcdefghijklmnopqrstuvwxyz',

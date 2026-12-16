@@ -1,4 +1,4 @@
-import { textError } from './assets.js'
+import { textError, inputWithEnter } from './assets.js'
 
 const passwordInput = document.getElementById('security_check_input')
 const checkButton = document.getElementById('security_check_start')
@@ -78,12 +78,7 @@ function showError(err) {
     })
 }
 
-passwordInput.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter') {
-        event.preventDefault()
-        checkButton.click()
-    }
-})
+inputWithEnter(passwordInput, checkButton)
 
 function getPluralForm(count, forms) {
     const absoluteCount = Math.abs(count) % 100
