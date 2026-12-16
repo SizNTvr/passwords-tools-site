@@ -1,4 +1,4 @@
-import { textError } from './assets.js'
+import { textError, randomizer, pickItem } from './assets.js'
 
 const passwordOutputElement = document.getElementById('password_generator_output')
 const passwordLengthInput = document.getElementById('password_generator_input')
@@ -86,23 +86,6 @@ function initPasswordGenerator() {
         }
         passwordCount = Math.min(passwordCount, 100)
 
-        function getSecureRandomIndex(max) {
-            if (!Number.isInteger(max) || max <= 0) {
-                showError('getSecureRandomIndex: max must be positive')
-            }
-
-            const rejectionLimit = Math.floor(0x100000000 / max) * max
-            const randomBuffer = new Uint32Array(1)
-            let randomValue
-
-            do {
-                window.crypto.getRandomValues(randomBuffer)
-                randomValue = randomBuffer[0]
-            } while (randomValue >= rejectionLimit)
-
-            return randomValue % max
-        }
-
         const LOWERCASE_VARIANTS = [
             'abcdefghijklmnopqrstuvwxyz',
             'abcdefghjkmnpqrstuvwxyz'
@@ -165,7 +148,7 @@ function initPasswordGenerator() {
                 const characters = new Array(length)
 
                 for (let index = 0; index < length; index++) {
-                    characters[index] = allCharacters[getSecureRandomIndex(allCharacters.length)]
+                    characters[index] = allCharacters[randomizer(allCharacters.length)]
                 }
 
                 if (containsAllSelectedTypes(characters)) return characters
@@ -176,7 +159,7 @@ function initPasswordGenerator() {
 
         function shuffleCharacters(characters) {
             for (let index = characters.length - 1; index > 0; index--) {
-                const randomIndex = getSecureRandomIndex(index + 1)
+                const randomIndex = randomizer(index + 1)
                 const swapTemp = characters[index]
                 characters[index] = characters[randomIndex]
                 characters[randomIndex] = swapTemp
