@@ -1,5 +1,5 @@
 
-export function textError(err, { output, inputs = [], resetValue = '1', reset } = {}) {
+export function textError(err, { output, inputs = [], resetValue = '1'} = {}) {
     for (const item of inputs) {
         if (item instanceof HTMLElement) {
                item.value = resetValue;

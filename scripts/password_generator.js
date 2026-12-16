@@ -1,4 +1,5 @@
-(() => {
+    import { textError } from './assets.js';
+
     const passwordOutputElement = document.getElementById('password_generator_output')
     const passwordLengthInput = document.getElementById('password_generator_input')
     const passwordCountInput = document.getElementById('password_generator_count')
@@ -9,14 +10,8 @@
         passwordOutputElement.style.whiteSpace = 'pre-wrap'
     }
 
-    function resetAll() {
-        passwordLengthInput.value = '16'
-        passwordOutputElement.textContent = ''
-        passwordCountInput.value = '1'
-    }
-
     if (passwordClearButton) {
-        passwordClearButton.addEventListener('click', resetAll)
+        passwordClearButton.addEventListener('click', () => showError(''))
     }
 
     if (passwordLengthInput) {
@@ -37,6 +32,16 @@
         })
     }
 
+    function showError(err) {
+        textError(err, {
+            output: passwordOutputElement,
+            inputs: [
+                { element: passwordLengthInput, value: '16' },
+                { element: passwordCountInput, value: '1' }
+            ]
+        })
+    }
+
     function initPasswordGenerator() {
         if (!generateButton) return
 
@@ -53,8 +58,7 @@
             const passwordLength = Number(passwordLengthInput.value.trim())
 
             if (!Number.isInteger(passwordLength) || passwordLength < 4 || passwordLength > 512) {
-                resetAll()
-                passwordOutputElement.textContent = 'Длина пароля должна содержать только целые числа от 4 до 512!'
+                showError('Длина пароля должна содержать только целые числа от 4 до 512!')
                 return
             }
 
@@ -67,27 +71,24 @@
             ].filter(Boolean).length
 
             if (selectedTypeCount === 0) {
-                resetAll()
-                passwordOutputElement.textContent = 'Выберите хотя бы один тип символов!'
+                showError('Выберите хотя бы один тип символов!')
                 return
             }
 
             if (passwordLength < selectedTypeCount) {
-                resetAll()
-                passwordOutputElement.textContent = 'Длина пароля не может быть меньше количества выбранных типов символов!'
+                showError('Длина пароля не может быть меньше количества выбранных типов символов!')
                 return
             }
             let passwordCount = Number(passwordCountInput.value.trim())
             if (!Number.isInteger(passwordCount) || passwordCount <= 0) {
-                resetAll()
-                passwordOutputElement.textContent = 'Введите целое число больше 0!'
+                showError('Введите целое число больше 0!')
                 return
             }
             passwordCount = Math.min(passwordCount, 100)
 
-            function getSecureRandomInt(max) {
+            function getSecureRandomIndex(max) {
                 if (!Number.isInteger(max) || max <= 0) {
-                    throw new Error('getSecureRandomInt: max must be positive')
+                    showError('getSecureRandomIndex: max must be positive')
                 }
 
                 const rejectionLimit = Math.floor(0x100000000 / max) * max
@@ -164,18 +165,18 @@
                     const characters = new Array(length)
 
                     for (let index = 0; index < length; index++) {
-                        characters[index] = allCharacters[getSecureRandomInt(allCharacters.length)]
+                        characters[index] = allCharacters[getSecureRandomIndex(allCharacters.length)]
                     }
 
                     if (containsAllSelectedTypes(characters)) return characters
                 }
 
-                throw new Error('Не удалось сгенерировать пароль с нужными типами символов')
+                showError('Не удалось сгенерировать пароль с нужными типами символов')
             }
 
             function shuffleCharacters(characters) {
                 for (let index = characters.length - 1; index > 0; index--) {
-                    const randomIndex = getSecureRandomInt(index + 1)
+                    const randomIndex = getSecureRandomIndex(index + 1)
                     const swapTemp = characters[index]
                     characters[index] = characters[randomIndex]
                     characters[randomIndex] = swapTemp
@@ -208,7 +209,7 @@
                     passwords.push(generatePassword())
                 }
             } catch (error) {
-                passwordOutputElement.textContent = error.message
+                showError(error.message)
                 return
             }
 
@@ -224,4 +225,3 @@
     } else {
         initPasswordGenerator()
     }
-})()
