@@ -17,7 +17,7 @@ export function textError(err, { output, inputs = [], resetValue = '1'} = {}) {
 }
 
 export function randomizer(max) {
-    if (Number.isInteger(max) || max <= 0) {
+    if (!Number.isInteger(max) || max <= 0) {
         console.error(`Max = ${max}`)
     }
 
