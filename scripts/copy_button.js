@@ -32,7 +32,7 @@
         const sourceElement = document.getElementById(sourceId)
         if (!copyButton || !sourceElement) return
 
-        const originalButtonText = copyButton.textContent
+        const defaultButtonText = copyButton.textContent
         let resetTimerId = null
 
         function showCopyFeedback(stateClass, feedbackText) {
@@ -45,7 +45,7 @@
 
             resetTimerId = setTimeout(() => {
                 copyButton.classList.remove('copied', 'fail')
-                copyButton.textContent = originalButtonText
+                copyButton.textContent = defaultButtonText
                 copyButton.disabled = false
                 resetTimerId = null
             }, FEEDBACK_DURATION_MS)

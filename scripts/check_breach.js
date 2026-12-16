@@ -1,10 +1,10 @@
 (() => {
-    const outputElement = document.getElementById('breach_check_output')
+    const breachOutputElement = document.getElementById('breach_check_output')
     const checkButton = document.getElementById('check_breach_start')
     const passwordInput = document.getElementById('breach_check_input')
     const clearButton = document.getElementById('breach_check_clear')
 
-    if (!outputElement || !checkButton || !passwordInput) {
+    if (!breachOutputElement || !checkButton || !passwordInput) {
         console.error('check_breach: не найдены элементы #breach_check_output / #check_breach_start / #breach_check_input')
         return
     }
@@ -12,12 +12,12 @@
     const workerUrl = 'https://siznt.nazaregora-d84.workers.dev'
     const defaultButtonText = checkButton.textContent
 
-    function clearInputAndOutput() {
+    function resetAll() {
         passwordInput.value = ''
-        outputElement.textContent = ''
+        breachOutputElement.textContent = ''
     }
 
-    clearButton.addEventListener('click', clearInputAndOutput)
+    clearButton.addEventListener('click', resetAll)
 
     function pluralizeTimes(count) {
         const absoluteCount = Math.abs(count) % 100
@@ -34,10 +34,10 @@
     }
 
     function renderBreachResult(isBreached, count) {
-        outputElement.textContent = isBreached
+        breachOutputElement.textContent = isBreached
             ? `Ваш пароль найден в утечках ${count} ${pluralizeTimes(count)}. Смените пароль.`
             : 'Ваш пароль не найден в утечках'
-        replayAppearAnimation(outputElement)
+        replayAppearAnimation(breachOutputElement)
     }
 
     async function computeSha1Hex(text) {
@@ -49,8 +49,8 @@
             .toUpperCase()
     }
 
-    async function checkPasswordBreach(password) {
-        const fullHash = await computeSha1Hex(password)
+    async function checkPasswordBreach(passwordValue) {
+        const fullHash = await computeSha1Hex(passwordValue)
         const hashPrefix = fullHash.slice(0, 5)
         const hashSuffix = fullHash.slice(5)
 
@@ -85,18 +85,18 @@
     checkButton.addEventListener('click', async () => {
         if (checkButton.disabled) return
 
-        const password = passwordInput.value
+        const passwordValue = passwordInput.value
 
         checkButton.disabled = true
         checkButton.textContent = 'Проверяем...'
 
         try {
-            await checkPasswordBreach(password)
-            replayAppearAnimation(outputElement)
+            await checkPasswordBreach(passwordValue)
+            replayAppearAnimation(breachOutputElement)
         } catch (error) {
             console.error('Ошибка проверки на утечки:', error)
-            outputElement.textContent = 'Ошибка! Не удалось проверить пароль на утечки.'
-            replayAppearAnimation(outputElement)
+            breachOutputElement.textContent = 'Ошибка! Не удалось проверить пароль на утечки.'
+            replayAppearAnimation(breachOutputElement)
         } finally {
             checkButton.textContent = defaultButtonText
             checkButton.disabled = false
