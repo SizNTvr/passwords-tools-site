@@ -1,4 +1,4 @@
-import { textError } from './assets.js'
+import { textError, randomizer, pickItem } from './assets.js'
 
 const phraseGenerateButton = document.getElementById('phrase_password_generator_start')
 const wordCountInput = document.getElementById('phrase_password_generator_input')
@@ -75,26 +75,6 @@ async function loadWordList() {
     cachedWordList = wordList
     return cachedWordList
 }
-function getSecureRandomInt(max) {
-    if (!Number.isFinite(max) || max <= 0) {
-        showError('getSecureRandomInt: max должен быть > 0')
-        return
-    }
-
-    const UINT32_RANGE = 2 ** 32
-    const rejectionLimit = Math.floor(UINT32_RANGE / max) * max
-    const randomBuffer = new Uint32Array(1)
-    let randomValue
-
-    do {
-        crypto.getRandomValues(randomBuffer)
-        randomValue = randomBuffer[0]
-    } while (randomValue >= rejectionLimit)
-
-    return randomValue % max
-}
-
-const pickRandomItem = (items) => items[getSecureRandomInt(items.length)]
 
 function parseWordCount(rawValue) {
     const wordCount = Number(rawValue)
@@ -118,17 +98,17 @@ async function buildPassphrase(rawValue) {
     
     for (let passwordsCount = 0; passwordsCount < wordCount; passwordsCount++) {
         let randomInt
-        passphraseParts.push(capitalize(pickRandomItem(wordList)))
+        passphraseParts.push(capitalize(pickItem(wordList)))
         do {
-            randomInt = getSecureRandomInt(10000)
+            randomInt = randomizer(10000)
         } while ((BLACK_LIST.includes(randomInt)));
         
         passphraseParts.push(String(randomInt))
-        passphraseParts.push(pickRandomItem(SEPARATORS))
-        passphraseParts.push(pickRandomItem(wordList))
+        passphraseParts.push(pickItem(SEPARATORS))
+        passphraseParts.push(pickItem(wordList))
 
         if (wordCount !== 1 && passwordsCount !== wordCount - 1) {
-            passphraseParts.push(getSecureRandomInt(10))
+            passphraseParts.push(randomizer(10))
         }
     }
 

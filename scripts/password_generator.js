@@ -1,4 +1,4 @@
-import { textError, randomizer, pickItem } from './assets.js'
+import { textError, randomizer } from './assets.js'
 
 const passwordOutputElement = document.getElementById('password_generator_output')
 const passwordLengthInput = document.getElementById('password_generator_input')
