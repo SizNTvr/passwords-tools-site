@@ -190,7 +190,6 @@
                 return generatedPassword
             }
 
-            // ИСПРАВЛЕНО: собираем все пароли, а не перезаписываем один и тот же элемент
             const passwords = []
             try {
                 for (let i = 0; i < passwordCount; i++) {
