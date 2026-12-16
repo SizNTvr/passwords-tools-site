@@ -7,9 +7,9 @@
     const phraseClearButton = document.getElementById('phrase_passwords_generator_clear')
 
     function clearPhraseGeneratorFields() {
-        wordCountInput.value = ''
+        wordCountInput.value = '1'
         phraseOutputElement.textContent = ''
-        phrasesCount.value = ''
+        phrasesCount.value = '1'
     }
 
     phraseClearButton.addEventListener('click', clearPhraseGeneratorFields)
@@ -140,6 +140,7 @@
             let passphrases = ''
 
             if (countPassphrase <= 0 || !isFinite(countPassphrase)) {
+                clearPhraseGeneratorFields()
                 phraseOutputElement.textContent = 'Введите целое число от 0'
                 return
             }
