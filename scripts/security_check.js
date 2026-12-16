@@ -94,7 +94,7 @@
             if (seconds < timeUnit.maxSeconds) {
                 const value = Math.round(seconds / timeUnit.secondsInUnit)
                 if (value === 0) return 'Мгновенно'
-                return `${value} ${getPluralForm(value, timeUnit.forms)}`
+                return `${value} ${getPluralForm(value, timeUnit.forms)}` 
             }
         }
 
