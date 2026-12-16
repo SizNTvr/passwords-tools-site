@@ -96,7 +96,7 @@
 
         if (!Number.isInteger(wordCount) || wordCount < MIN_WORD_COUNT || wordCount > MAX_WORD_COUNT) {
             throw new Error(
-                `Количество слов — целое число от ${MIN_WORD_COUNT} до ${MAX_WORD_COUNT}`
+                `Количество слов может быть только целым числом от ${MIN_WORD_COUNT} до ${MAX_WORD_COUNT}`
             )
         }
 
