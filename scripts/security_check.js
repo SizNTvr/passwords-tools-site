@@ -71,7 +71,7 @@ const SUPERSCRIPT_DIGITS = {
 
 function showError(err) {
     textError(err, {
-        output: passwordOutputElement,
+        output: strengthCaption,
         inputs: [
             { element: passwordInput, value: '' },
         ]
@@ -207,7 +207,7 @@ async function checkPasswordStrength() {
     }
 
     if (passwordValue.length > MAX_PASSWORD_LENGTH) {
-        showError(`Ошибка: пароль длиннее ${MAX_PASSWORD_LENGTH} символов проверять нет смысла`)
+        showError(`Ошибка: пароль слишком длинный`)
         return
     }
 
