@@ -6,10 +6,6 @@ const passwordCountInput = document.getElementById('password_generator_count')
 const passwordClearButton = document.getElementById('password_generator_clear')
 const generateButton = document.getElementById('password_generator_start')
 
-if (passwordOutputElement) {
-    passwordOutputElement.style.whiteSpace = 'pre-wrap'
-}
-
 if (passwordClearButton) {
     passwordClearButton.addEventListener('click', () => showError(''))
 }

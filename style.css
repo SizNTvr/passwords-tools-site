@@ -174,11 +174,12 @@ input:focus {
     outline: none;
     border-color: var(--akcent);
     box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+    transform: translateY(-1.5px);
 }
 
 .input_length {
     width: 100%;
-    max-width: 140px;
+    max-width: 60px;
     text-align: center;
 }
 
@@ -200,7 +201,7 @@ button:hover {
     background-color: var(--akcent);
     color: #FFFFFF;
     border-color: var(--akcent);
-    transform: translateY(-1px);
+    transform: translateY(-1.5px);
 }
 
 button:active {
@@ -361,6 +362,7 @@ button:active {
 #password_generator_output,
 #phrase_password_generator_output {
     word-break: break-all;
+    white-space: pre-wrap;
 }
 
 #security_check_entropy,
@@ -425,10 +427,6 @@ button:active {
     word-spacing: 1px;
     letter-spacing: 0.1px;
     font-family: var(--font);
-}
-
-#phrase_password_generator_output {
-    white-space: pre-line;
 }
 
 footer {
