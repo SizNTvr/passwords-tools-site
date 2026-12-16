@@ -5,13 +5,16 @@
     const phraseOutputElement = document.getElementById('phrase_password_generator_output')
     const phraseClearButton = document.getElementById('phrase_passwords_generator_clear')
 
-    function clearPhraseGeneratorFields() {
+    function textError(err) {
         wordCountInput.value = '1'
-        phraseOutputElement.textContent = ''
+        phraseOutputElement.textContent = err
         phrasesCount.value = '1'
+        phraseOutputElement.classList.remove('appear')
+        void phraseOutputElement.offsetWidth
+        phraseOutputElement.classList.add('appear')
     }
 
-    phraseClearButton.addEventListener('click', clearPhraseGeneratorFields)
+    phraseClearButton.addEventListener('click', textError())
 
     const MIN_WORD_COUNT = 1
     const MAX_WORD_COUNT = 16
@@ -50,7 +53,7 @@
         if (cachedWordList) return cachedWordList
 
         const response = await fetch('./scripts/eff_large_wordlist.txt')
-        if (!response.ok) throw new Error('Не удалось загрузить словарь')
+        if (!response.ok) textError('Не удалось загрузить словарь')
 
         const raw = await response.text()
         const wordList = raw
@@ -64,7 +67,7 @@
             .filter(Boolean)
 
         if (wordList.length !== 7776) {
-            throw new Error(`Словарь имеет неверный формат, получено ${wordList.length} слов`)
+            textError(`Словарь имеет неверный формат, получено ${wordList.length} слов`)
         }
 
         cachedWordList = wordList
@@ -72,7 +75,8 @@
     }
     function getRandomInt(max) {
         if (!Number.isFinite(max) || max <= 0) {
-            throw new Error('getRandomInt: max должен быть > 0')
+            textError('getRandomInt: max должен быть > 0')
+            return
         }
 
         const UINT32_RANGE = 2 ** 32
@@ -94,9 +98,8 @@
         const wordCount = Number(rawValue)
 
         if (!Number.isInteger(wordCount) || wordCount < MIN_WORD_COUNT || wordCount > MAX_WORD_COUNT) {
-            throw new Error(
-                `Количество слов может быть только целым числом от ${MIN_WORD_COUNT} до ${MAX_WORD_COUNT}`
-            )
+            textError(`Количество слов может быть только целым числом от ${MIN_WORD_COUNT} до ${MAX_WORD_COUNT}`)
+            return
         }
 
         return wordCount
@@ -146,8 +149,7 @@
             let passphrases = ''
 
             if (countPassphrase <= 0 || !isFinite(countPassphrase)) {
-                clearPhraseGeneratorFields()
-                phraseOutputElement.textContent = 'Введите целое число от 0'
+                textError('Введите целое число от 0')
                 return
             }
 
@@ -159,7 +161,6 @@
         } catch (error) {
             console.error(error)
             renderPassphrase('')
-            alert(error.message)
         } finally {
             phraseGenerateButton.disabled = false
         }
