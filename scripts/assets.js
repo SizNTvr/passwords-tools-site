@@ -27,7 +27,7 @@ export function randomizer(max) {
 
     do {
         window.crypto.getRandomValues(random)
-        randomValue = randomBuffer[0]
+        randomValue = random[0]
     } while (randomValue >= rejectionLimit)
 
     return randomValue % max
