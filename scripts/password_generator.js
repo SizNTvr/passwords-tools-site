@@ -1,42 +1,51 @@
-const passwordOutputElement = document.getElementById('password_generator_output')
-const passwordLengthInput = document.getElementById('password_generator_input')
-const passwordClearButton = document.getElementById('password_generator_clear')
-const generateButton = document.getElementById('password_generator_start')
+(() => {
+    const passwordOutputElement = document.getElementById('password_generator_output')
+    const passwordLengthInput = document.getElementById('password_generator_input')
+    const passwordCountInput = document.getElementById('password_generator_count')
+    const passwordClearButton = document.getElementById('password_generator_clear')
+    const generateButton = document.getElementById('password_generator_start')
 
-function clearPasswordGeneratorFields() {
-    passwordLengthInput.value = ''
-    passwordOutputElement.textContent = ''
-}
-
-passwordClearButton.addEventListener('click', clearPasswordGeneratorFields)
-
-passwordLengthInput.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter') {
-        event.preventDefault()
-        generateButton.click()
+    if (passwordOutputElement) {
+        passwordOutputElement.style.whiteSpace = 'pre-wrap'
     }
-})
 
-function initPasswordGenerator() {
-    if (!generateButton) return
+    function clearPasswordGeneratorFields() {
+        passwordLengthInput.value = '16'
+        passwordOutputElement.textContent = ''
+        passwordCountInput.value = '1'
+    }
 
-    generateButton.addEventListener('click', handlePasswordGeneration)
+    if (passwordClearButton) {
+        passwordClearButton.addEventListener('click', clearPasswordGeneratorFields)
+    }
 
-    function handlePasswordGeneration() {
-        const includeLowercase = document.getElementById('useLower_generator').checked
-        const includeUppercase = document.getElementById('useUpper_generator').checked
-        const includeDigits = document.getElementById('useDigits_generator').checked
-        const includeSymbols = document.getElementById('useSymbols_generator').checked
-        const excludeSimilarCharacters = !document.getElementById('useSimilar_generator').checked
-        const includeSpaces = document.getElementById('useSpaces_generator').checked
+    if (passwordLengthInput) {
+        passwordLengthInput.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter') {
+                event.preventDefault()
+                if (generateButton) generateButton.click()
+            }
+        })
+    }
 
-        function generatePassword() {
+    function initPasswordGenerator() {
+        if (!generateButton) return
+
+        generateButton.addEventListener('click', handlePasswordGeneration)
+
+        function handlePasswordGeneration() {
+            const includeLowercase = document.getElementById('useLower_generator').checked
+            const includeUppercase = document.getElementById('useUpper_generator').checked
+            const includeDigits = document.getElementById('useDigits_generator').checked
+            const includeSymbols = document.getElementById('useSymbols_generator').checked
+            const excludeSimilarCharacters = !document.getElementById('useSimilar_generator').checked
+            const includeSpaces = document.getElementById('useSpaces_generator').checked
+
             const passwordLength = Number(passwordLengthInput.value.trim())
 
             if (!Number.isInteger(passwordLength) || passwordLength < 4 || passwordLength > 512) {
-                alert('Длина пароля должна содержать только целые числа от 4 до 512!')
-                passwordLengthInput.value = ''
-                passwordOutputElement.textContent = ''
+                clearPasswordGeneratorFields()
+                passwordOutputElement.textContent = 'Длина пароля должна содержать только целые числа от 4 до 512!'
                 return
             }
 
@@ -59,6 +68,11 @@ function initPasswordGenerator() {
                 return
             }
 
+            // ИСПРАВЛЕНО: читаем количество заново при каждом клике
+            let passwordCount = Number(passwordCountInput.value.trim())
+            if (!Number.isInteger(passwordCount) || passwordCount < 1) passwordCount = 1
+            passwordCount = Math.min(passwordCount, 100)
+
             function getSecureRandomIndex(max) {
                 if (!Number.isInteger(max) || max <= 0) {
                     throw new Error('getSecureRandomIndex: max must be positive')
@@ -76,104 +90,62 @@ function initPasswordGenerator() {
                 return randomValue % max
             }
 
+            const LOWERCASE_VARIANTS = [
+                'abcdefghijklmnopqrstuvwxyz',
+                'abcdefghjkmnpqrstuvwxyz'
+            ]
+            const UPPERCASE_VARIANTS = [
+                'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
+                'ABCDEFGHJKMNPQRSTUVWXYZ'
+            ]
+            const DIGIT_VARIANTS = [
+                '0123456789',
+                '23456789'
+            ]
+            const SYMBOL_VARIANTS = [
+                '!@#$%^&*()-_=+[]{};:,.<>/?|~`"\'\\',
+                '!@#$%^&*()-_=+[]{};:,.<>/?~\\'
+            ]
+            const SPACE_VARIANTS = [' ', ' ']
+
+            function getCharacterSetForType(variants, isTypeEnabled, shouldExcludeSimilar) {
+                if (!isTypeEnabled) return ''
+                return shouldExcludeSimilar ? variants[1] : variants[0]
+            }
+
+            const characterSets = [
+                getCharacterSetForType(LOWERCASE_VARIANTS, includeLowercase, excludeSimilarCharacters),
+                getCharacterSetForType(UPPERCASE_VARIANTS, includeUppercase, excludeSimilarCharacters),
+                getCharacterSetForType(DIGIT_VARIANTS, includeDigits, excludeSimilarCharacters),
+                getCharacterSetForType(SYMBOL_VARIANTS, includeSymbols, excludeSimilarCharacters),
+                getCharacterSetForType(SPACE_VARIANTS, includeSpaces, excludeSimilarCharacters)
+            ].filter(characterSet => characterSet.length > 0)
+
+            const allCharacters = characterSets.join('')
+
+            const characterSetIndexByChar = new Map()
+            characterSets.forEach((characterSet, setIndex) => {
+                for (const character of characterSet) {
+                    characterSetIndexByChar.set(character, setIndex)
+                }
+            })
+
+            function containsAllSelectedTypes(characters) {
+                const seenTypes = new Uint8Array(characterSets.length)
+                let remainingTypes = characterSets.length
+
+                for (let index = 0; index < characters.length; index++) {
+                    const setIndex = characterSetIndexByChar.get(characters[index])
+                    if (setIndex !== undefined && seenTypes[setIndex] === 0) {
+                        seenTypes[setIndex] = 1
+                        if (--remainingTypes === 0) return true
+                    }
+                }
+
+                return false
+            }
+
             function buildPasswordCharacters(length) {
-                const LOWERCASE_VARIANTS = [
-                    'abcdefghijklmnopqrstuvwxyz',
-                    'abcdefghjkmnpqrstuvwxyz',
-                    ''
-                ]
-
-                const UPPERCASE_VARIANTS = [
-                    'ABCDEFGHIJKLMNOPQRSTUVWXYZ',
-                    'ABCDEFGHJKMNPQRSTUVWXYZ',
-                    ''
-                ]
-
-                const DIGIT_VARIANTS = [
-                    '0123456789',
-                    '23456789',
-                    ''
-                ]
-
-                const SYMBOL_VARIANTS = [
-                    '!@#$%^&*()-_=+[]{};:,.<>/?|~`"\'\\',
-                    '!@#$%^&*()-_=+[]{};:,.<>/?~\\',
-                    ''
-                ]
-
-                const SPACE_VARIANTS = [
-                    ' ',
-                    ' ',
-                    ''
-                ]
-
-                function getCharacterSetForType(variants, isTypeEnabled, shouldExcludeSimilar) {
-                    if (!isTypeEnabled) return ''
-                    return shouldExcludeSimilar ? variants[1] : variants[0]
-                }
-
-                const lowercaseCharacters = getCharacterSetForType(
-                    LOWERCASE_VARIANTS,
-                    includeLowercase,
-                    excludeSimilarCharacters
-                )
-
-                const uppercaseCharacters = getCharacterSetForType(
-                    UPPERCASE_VARIANTS,
-                    includeUppercase,
-                    excludeSimilarCharacters
-                )
-
-                const digitCharacters = getCharacterSetForType(
-                    DIGIT_VARIANTS,
-                    includeDigits,
-                    excludeSimilarCharacters
-                )
-
-                const symbolCharacters = getCharacterSetForType(
-                    SYMBOL_VARIANTS,
-                    includeSymbols,
-                    excludeSimilarCharacters
-                )
-
-                const spaceCharacters = getCharacterSetForType(
-                    SPACE_VARIANTS,
-                    includeSpaces,
-                    excludeSimilarCharacters
-                )
-
-                const characterSets = [
-                    lowercaseCharacters,
-                    uppercaseCharacters,
-                    digitCharacters,
-                    symbolCharacters,
-                    spaceCharacters
-                ].filter(characterSet => characterSet.length > 0)
-
-                const allCharacters = characterSets.join('')
-
-                const characterSetIndexByChar = new Map()
-                characterSets.forEach((characterSet, setIndex) => {
-                    for (const character of characterSet) {
-                        characterSetIndexByChar.set(character, setIndex)
-                    }
-                })
-
-                function containsAllSelectedTypes(characters) {
-                    const seenTypes = new Uint8Array(characterSets.length)
-                    let remainingTypes = characterSets.length
-
-                    for (let index = 0; index < characters.length; index++) {
-                        const setIndex = characterSetIndexByChar.get(characters[index])
-                        if (setIndex !== undefined && seenTypes[setIndex] === 0) {
-                            seenTypes[setIndex] = 1
-                            if (--remainingTypes === 0) return true
-                        }
-                    }
-
-                    return false
-                }
-
                 const MAX_GENERATION_ATTEMPTS = 100000
 
                 for (let attempt = 0; attempt < MAX_GENERATION_ATTEMPTS; attempt++) {
@@ -193,14 +165,16 @@ function initPasswordGenerator() {
                 for (let index = characters.length - 1; index > 0; index--) {
                     const randomIndex = getSecureRandomIndex(index + 1)
                     const swapTemp = characters[index]
-
                     characters[index] = characters[randomIndex]
                     characters[randomIndex] = swapTemp
                 }
 
                 return characters
             }
-            function renderPassword(characters) {
+
+            function generatePassword() {
+                const characters = buildPasswordCharacters(passwordLength)
+
                 let generatedPassword
                 let attempt = 0
                 const MAX_ATTEMPTS = 1000
@@ -213,22 +187,30 @@ function initPasswordGenerator() {
                     generatedPassword !== generatedPassword.trim()
                 )
 
-                passwordOutputElement.textContent = generatedPassword
-                passwordOutputElement.classList.remove('appear')
-                void passwordOutputElement.offsetWidth
-                passwordOutputElement.classList.add('appear')
+                return generatedPassword
             }
 
-            const passwordCharacters = buildPasswordCharacters(passwordLength)
-            renderPassword(passwordCharacters)
+            // ИСПРАВЛЕНО: собираем все пароли, а не перезаписываем один и тот же элемент
+            const passwords = []
+            try {
+                for (let i = 0; i < passwordCount; i++) {
+                    passwords.push(generatePassword())
+                }
+            } catch (error) {
+                passwordOutputElement.textContent = error.message
+                return
+            }
+
+            passwordOutputElement.textContent = passwords.join('\n')
+            passwordOutputElement.classList.remove('appear')
+            void passwordOutputElement.offsetWidth
+            passwordOutputElement.classList.add('appear')
         }
-
-        generatePassword()
     }
-}
 
-if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initPasswordGenerator)
-} else {
-    initPasswordGenerator()
-}
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initPasswordGenerator)
+    } else {
+        initPasswordGenerator()
+    }
+})()
