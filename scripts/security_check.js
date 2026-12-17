@@ -1,15 +1,15 @@
 import { textError, inputWithEnter } from './assets.js'
 
-const passwordInput = document.getElementById('security_check_input')
-const checkButton = document.getElementById('security_check_start')
-const clearButton = document.getElementById('security_check_clear')
-const strengthFill = document.querySelector('#strenght_bar .strenght_bar_fill')
-const strengthCaption = document.getElementById('strenght_bar_caption')
-const entropyElement = document.getElementById('security_check_entropy')
-const slowHashCrackTimeOutput = document.getElementById('security_check_slow_hash')
-const fastHashCrackTimeOutput = document.getElementById('security_check_fast_hash')
-const attemptsOutput = document.getElementById('security_check_attemps')
-const suggestionsOutput = document.getElementById('suggestions_output')
+const securityCheckInputPassword = document.getElementById('security_check_input')
+const securityCheckButtonStart = document.getElementById('security_check_start')
+const securityCheckButtonClear = document.getElementById('security_check_clear')
+const securityCheckOutputStrength = document.querySelector('#strenght_bar .strenght_bar_fill')
+const securityCheckOutputMain = document.getElementById('strenght_bar_caption')
+const securityCheckOutputEntropy = document.getElementById('security_check_entropy')
+const securityCheckOutputSlowhash = document.getElementById('security_check_slow_hash')
+const securityCheckOutputFasthash = document.getElementById('security_check_fast_hash')
+const securityCheckOutputAttemps = document.getElementById('security_check_attemps')
+const securityCheckOutputSuggestions = document.getElementById('suggestions_output')
 
 const MAX_PASSWORD_LENGTH = 100
 
@@ -71,14 +71,14 @@ const SUPERSCRIPT_DIGITS = {
 
 function showError(err) {
     textError(err, {
-        output: strengthCaption,
+        output: securityCheckOutputMain,
         inputs: [
-            { element: passwordInput, value: '' },
+            { element: securityCheckInputPassword, value: '' },
         ]
     })
 }
 
-inputWithEnter(passwordInput, checkButton)
+inputWithEnter(securityCheckInputPassword, securityCheckButtonStart)
 
 function getPluralForm(count, forms) {
     const absoluteCount = Math.abs(count) % 100
@@ -172,34 +172,34 @@ function replayAppearAnimation(element) {
 }
 
 function resetOutputs() {
-    strengthFill.className = 'strenght_bar_fill'
-    strengthCaption.textContent = ''
-    entropyElement.textContent = ''
-    slowHashCrackTimeOutput.textContent = ''
-    fastHashCrackTimeOutput.textContent = ''
-    attemptsOutput.textContent = ''
-    suggestionsOutput.textContent = ''
+    securityCheckOutputStrength.className = 'strenght_bar_fill'
+    securityCheckOutputMain.textContent = ''
+    securityCheckOutputEntropy.textContent = ''
+    securityCheckOutputSlowhash.textContent = ''
+    securityCheckOutputFasthash.textContent = ''
+    securityCheckOutputAttemps.textContent = ''
+    securityCheckOutputSuggestions.textContent = ''
 }
 
 function resetAll() {
     resetOutputs()
-    passwordInput.value = ''
+    securityCheckInputPassword.value = ''
 }
 
 function renderStrengthScore(score) {
-    strengthFill.className = 'strenght_bar_fill ' + SCORE_CLASSES[score]
-    strengthCaption.textContent = SCORE_LABELS[score]
-    replayAppearAnimation(strengthCaption)
+    securityCheckOutputStrength.className = 'strenght_bar_fill ' + SCORE_CLASSES[score]
+    securityCheckOutputMain.textContent = SCORE_LABELS[score]
+    replayAppearAnimation(securityCheckOutputMain)
 }
 
 function renderPasswordEntropy(password) {
     const entropy = Math.floor(password.length * Math.log2(94))
-    entropyElement.textContent = `${entropy} ${getPluralForm(entropy, ['бит', 'бита', 'бит'])}`
-    replayAppearAnimation(entropyElement)
+    securityCheckOutputEntropy.textContent = `${entropy} ${getPluralForm(entropy, ['бит', 'бита', 'бит'])}`
+    replayAppearAnimation(securityCheckOutputEntropy)
 }
 
 async function checkPasswordStrength() {
-    const passwordValue = passwordInput.value
+    const passwordValue = securityCheckInputPassword.value
 
     if (passwordValue.length === 0) {
         showError('')
@@ -223,24 +223,24 @@ async function checkPasswordStrength() {
         renderStrengthScore(zxcvbnResult.score)
 
         const crackTimesSeconds = zxcvbnResult.crack_times_seconds
-        fastHashCrackTimeOutput.textContent = formatDuration(
+        securityCheckOutputFasthash.textContent = formatDuration(
             crackTimesSeconds.offline_fast_hashing_1e10_per_second
         )
-        slowHashCrackTimeOutput.textContent = formatDuration(
+        securityCheckOutputSlowhash.textContent = formatDuration(
             crackTimesSeconds.offline_slow_hashing_1e4_per_second
         )
 
-        replayAppearAnimation(fastHashCrackTimeOutput)
-        replayAppearAnimation(slowHashCrackTimeOutput)
+        replayAppearAnimation(securityCheckOutputFasthash)
+        replayAppearAnimation(securityCheckOutputSlowhash)
 
         const guessedAttempts = zxcvbnResult.guesses
         const suggestions = zxcvbnResult.feedback?.suggestions ?? []
 
-        suggestionsOutput.textContent = translateFeedback(suggestions)
-        replayAppearAnimation(suggestionsOutput)
+        securityCheckOutputSuggestions.textContent = translateFeedback(suggestions)
+        replayAppearAnimation(securityCheckOutputSuggestions)
 
-        attemptsOutput.textContent = formatAttemptsCount(guessedAttempts)
-        replayAppearAnimation(attemptsOutput)
+        securityCheckOutputAttemps.textContent = formatAttemptsCount(guessedAttempts)
+        replayAppearAnimation(securityCheckOutputAttemps)
 
     } catch (error) {
         console.error('Ошибка проверки пароля:', error)
@@ -248,5 +248,5 @@ async function checkPasswordStrength() {
     }
 }
 
-checkButton.addEventListener('click', checkPasswordStrength)
-clearButton.addEventListener('click', resetAll)
+securityCheckButtonStart.addEventListener('click', checkPasswordStrength)
+securityCheckButtonClear.addEventListener('click', resetAll)

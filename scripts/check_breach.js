@@ -1,23 +1,23 @@
 import { textError, inputWithEnter } from './assets.js'
 
-const breachOutputElement = document.getElementById('breach_check_output')
-const checkButton = document.getElementById('check_breach_start')
-const passwordInput = document.getElementById('breach_check_input')
-const clearButton = document.getElementById('breach_check_clear')
+const breachOutputMain = document.getElementById('breach_check_output')
+const breachButtonStart = document.getElementById('check_breach_start')
+const breachInputPassword = document.getElementById('breach_check_input')
+const breachButtnClear = document.getElementById('breach_check_clear')
 
 function showError(err) {
     textError(err, {
         output: passwordOutputElement,
         inputs: [
-            { element: passwordInput, value: '' },
+            { element: breachInputPassword, value: '' },
         ]
     })
 }
 
 const workerUrl = 'https://siznt.nazaregora-d84.workers.dev'
-const defaultButtonText = checkButton.textContent
+const defaultButtonText = breachButtonStart.textContent
 
-clearButton.addEventListener('click', () => showError(''))
+breachButtnClear.addEventListener('click', () => showError(''))
 
 function pluralizeTimes(count) {
     const absoluteCount = Math.abs(count) % 100
@@ -34,10 +34,10 @@ function replayAppearAnimation(element) {
 }
 
 function renderBreachResult(isBreached, count) {
-    breachOutputElement.textContent = isBreached
+    breachOutputMain.textContent = isBreached
         ? `Ваш пароль найден в утечках ${count} ${pluralizeTimes(count)}. Смените пароль.`
         : 'Ваш пароль не найден в утечках'
-    replayAppearAnimation(breachOutputElement)
+    replayAppearAnimation(breachOutputMain)
 }
 
 async function computeSha1Hex(text) {
@@ -75,25 +75,25 @@ async function checkPasswordBreach(passwordValue) {
     renderBreachResult(false, 0)
 }
 
-inputWithEnter(passwordInput, checkButton)
+inputWithEnter(breachInputPassword, breachButtonStart)
 
-checkButton.addEventListener('click', async () => {
-    if (checkButton.disabled) return
+breachButtonStart.addEventListener('click', async () => {
+    if (breachButtonStart.disabled) return
 
-    const passwordValue = passwordInput.value
+    const passwordValue = breachInputPassword.value
 
-    checkButton.disabled = true
-    checkButton.textContent = 'Проверяем...'
+    breachButtonStart.disabled = true
+    breachButtonStart.textContent = 'Проверяем...'
 
     try {
         await checkPasswordBreach(passwordValue)
-        replayAppearAnimation(breachOutputElement)
+        replayAppearAnimation(breachOutputMain)
     } catch (error) {
         console.error('Ошибка проверки на утечки:', error)
         showError('Ошибка! Не удалось проверить пароль на утечки.')
-        replayAppearAnimation(breachOutputElement)
+        replayAppearAnimation(breachOutputMain)
     } finally {
-        checkButton.textContent = defaultButtonText
-        checkButton.disabled = false
+        breachButtonStart.textContent = defaultButtonText
+        breachButtonStart.disabled = false
     }
 })

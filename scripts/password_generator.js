@@ -1,32 +1,32 @@
 import { textError, randomizer, inputWithEnter } from './assets.js'
 
-const passwordOutputElement = document.getElementById('password_generator_output')
-const passwordLengthInput = document.getElementById('password_generator_input')
-const passwordCountInput = document.getElementById('password_generator_count')
-const passwordClearButton = document.getElementById('password_generator_clear')
-const generateButton = document.getElementById('password_generator_start')
+const passwordGeneratorOutputMain = document.getElementById('password_generator_output')
+const passwordGeneratorInputLength = document.getElementById('password_generator_input')
+const passwordGeneratorInputCount = document.getElementById('password_generator_count')
+const passwordGeneratorButtonClear = document.getElementById('password_generator_clear')
+const passwordGeneratorButtonStart = document.getElementById('password_generator_start')
 
-if (passwordClearButton) {
-    passwordClearButton.addEventListener('click', () => showError(''))
+if (passwordGeneratorButtonClear) {
+    passwordGeneratorButtonClear.addEventListener('click', () => showError(''))
 }
 
-inputWithEnter(passwordLengthInput, generateButton)
-inputWithEnter(passwordCountInput, generateButton)
+inputWithEnter(passwordGeneratorInputLength, passwordGeneratorButtonStart)
+inputWithEnter(passwordGeneratorInputCount, passwordGeneratorButtonStart)
 
 function showError(err) {
     textError(err, {
-        output: passwordOutputElement,
+        output: passwordGeneratorOutputMain,
         inputs: [
-            { element: passwordLengthInput, value: '16' },
-            { element: passwordCountInput, value: '1' }
+            { element: passwordGeneratorInputLength, value: '16' },
+            { element: passwordGeneratorInputCount, value: '1' }
         ]
     })
 }
 
 function initPasswordGenerator() {
-    if (!generateButton) return
+    if (!passwordGeneratorButtonStart) return
 
-    generateButton.addEventListener('click', handlePasswordGeneration)
+    passwordGeneratorButtonStart.addEventListener('click', handlePasswordGeneration)
 
     function handlePasswordGeneration() {
         const includeLowercase = document.getElementById('useLower_generator').checked
@@ -36,7 +36,7 @@ function initPasswordGenerator() {
         const excludeSimilarCharacters = !document.getElementById('useSimilar_generator').checked
         const includeSpaces = document.getElementById('useSpaces_generator').checked
 
-        const passwordLength = Number(passwordLengthInput.value.trim())
+        const passwordLength = Number(passwordGeneratorInputLength.value.trim())
 
         if (!Number.isInteger(passwordLength) || passwordLength < 4 || passwordLength > 512) {
             showError('Длина пароля должна содержать только целые числа от 4 до 512!')
@@ -60,7 +60,7 @@ function initPasswordGenerator() {
             showError('Длина пароля не может быть меньше количества выбранных типов символов!')
             return
         }
-        let passwordCount = Number(passwordCountInput.value.trim())
+        let passwordCount = Number(passwordGeneratorInputCount.value.trim())
         if (!Number.isInteger(passwordCount) || passwordCount <= 0) {
             showError('Введите целое число больше 0!')
             return
@@ -177,10 +177,10 @@ function initPasswordGenerator() {
             return
         }
 
-        passwordOutputElement.textContent = passwords.join('\n')
-        passwordOutputElement.classList.remove('appear')
-        void passwordOutputElement.offsetWidth
-        passwordOutputElement.classList.add('appear')
+        passwordGeneratorOutputMain.textContent = passwords.join('\n')
+        passwordGeneratorOutputMain.classList.remove('appear')
+        void passwordGeneratorOutputMain.offsetWidth
+        passwordGeneratorOutputMain.classList.add('appear')
     }
 }
 
