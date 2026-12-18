@@ -83,7 +83,7 @@ breachButtonStart.addEventListener('click', async () => {
     const passwordValue = breachInputPassword.value
 
     breachButtonStart.disabled = true
-    breachButtonStart.textContent = 'Проверяем...'
+    breachButtonStart.textContent = 'Проверяем…'
 
     try {
         await checkPasswordBreach(passwordValue)
