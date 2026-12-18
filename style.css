@@ -1,4 +1,4 @@
-/* ПЕРЕМЕННЫЕ */
+/* ТЕМА И ПЕРЕМЕННЫЕ */
 
 :root {
     --background:   #F8FAFC;
@@ -239,7 +239,7 @@ input:focus {
 
 .input_length {
     width: 100%;
-    max-width: 60px;
+    max-width: 75px;
     text-align: center;
 }
 
@@ -382,7 +382,7 @@ button:active {
 
 @keyframes password-appear {
     from { opacity: 0; transform: translateY(4px) scale(0.97); filter: blur(1.5px); }
-    to   { opacity: 1; transform: translateY(0)   scale(1);    filter: blur(0);     }
+    to   { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
 }
 
 #password_generator_output.appear,
@@ -420,6 +420,18 @@ button:active {
     white-space: pre-line;
 }
 
+#password_generator_output.error,
+#phrase_password_generator_output.error,
+#security_check_entropy.error,
+#security_check_slow_hash.error,
+#security_check_fast_hash.error,
+#breach_check_output.error,
+#security_check_attemps.error,
+#strenght_bar_caption.error,
+#suggestions_output.error {
+    color: #EF4444;
+    animation: password-appear 0.52s ease;
+}
 
 /* МИНИ-КАРТОЧКИ */
 

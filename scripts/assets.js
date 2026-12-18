@@ -1,19 +1,19 @@
 export function textError(err, { output, inputs = [], resetValue = '1'} = {}) {
     for (const item of inputs) {
         if (item instanceof HTMLElement) {
-               item.value = resetValue;
+            item.value = resetValue
         } else if (item.element) {
-            item.element.value = item.value !== undefined ? item.value : resetValue;
+            item.element.value = item.value !== undefined ? item.value : resetValue
         }
     }
 
+    if (!output) return
 
-    if (!output) return;
-
-    output.textContent = err;
-    output.classList.remove('appear');
-    void output.offsetWidth;
-    output.classList.add('appear');
+    output.textContent = err
+    output.classList.toggle('error', Boolean(err))
+    output.classList.remove('appear')
+    void output.offsetWidth
+    output.classList.add('appear')
 }
 
 export function randomizer(max) {
@@ -62,11 +62,15 @@ export function download(passwords, name) {
 
 export function preview(output, passwords) {
     const PREVIEW_LIMIT = 10
-    const preview = passwords.slice(0, PREVIEW_LIMIT)
+    const previewList = passwords.slice(0, PREVIEW_LIMIT)
     const remaining = passwords.length - PREVIEW_LIMIT
-    let text = preview.join('\n')
+    let text = previewList.join('\n')
     if (remaining > 0) {
         text += `\n …и еще ${remaining} паролей сгенерировано. Если хотите увидеть полностью, скачайте файл.`
     }
+    output.classList.remove('error')
     output.textContent = text
+    output.classList.remove('appear')
+    void output.offsetWidth
+    output.classList.add('appear')
 }

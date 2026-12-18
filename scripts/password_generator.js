@@ -149,7 +149,7 @@ function initPasswordGenerator() {
             }
 
             showError('Не удалось сгенерировать пароль с нужными типами символов')
-            return 0
+            return 1
         }
 
         function shuffleCharacters(characters) {
