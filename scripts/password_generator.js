@@ -1,10 +1,11 @@
-import { textError, randomizer, inputWithEnter } from './assets.js'
+import { textError, randomizer, inputWithEnter, download } from './assets.js'
 
 const passwordGeneratorOutputMain = document.getElementById('password_generator_output')
 const passwordGeneratorInputLength = document.getElementById('password_generator_input')
 const passwordGeneratorInputCount = document.getElementById('password_generator_count')
 const passwordGeneratorButtonClear = document.getElementById('password_generator_clear')
 const passwordGeneratorButtonStart = document.getElementById('password_generator_start')
+const passwordGeneratorButtonDownload = document.getElementById('password_generator_download')
 
 if (passwordGeneratorButtonClear) {
     passwordGeneratorButtonClear.addEventListener('click', () => showError(''))
@@ -12,6 +13,18 @@ if (passwordGeneratorButtonClear) {
 
 inputWithEnter(passwordGeneratorInputLength, passwordGeneratorButtonStart)
 inputWithEnter(passwordGeneratorInputCount, passwordGeneratorButtonStart)
+
+let currentPasswords = null
+
+if (passwordGeneratorButtonDownload) {
+    passwordGeneratorButtonDownload.addEventListener('click', () => {
+        if (!currentPasswords || currentPasswords.length === 0) {
+            passwordGeneratorOutputMain.textContent = 'Пароли не сгенерированы!'
+            return
+        }
+        download(currentPasswords.join('\n'), 'passwords.txt')
+    })
+}
 
 function showError(err) {
     textError(err, {
@@ -136,6 +149,7 @@ function initPasswordGenerator() {
             }
 
             showError('Не удалось сгенерировать пароль с нужными типами символов')
+            return 0
         }
 
         function shuffleCharacters(characters) {
@@ -167,17 +181,20 @@ function initPasswordGenerator() {
             return generatedPassword
         }
 
-        const passwords = []
         try {
+            const passwords = []
             for (let i = 0; i < passwordCount; i++) {
                 passwords.push(generatePassword())
             }
+
+            currentPasswords = passwords
+            passwordGeneratorOutputMain.textContent = passwords.join('\n')
         } catch (error) {
             showError(error.message)
             return
         }
 
-        passwordGeneratorOutputMain.textContent = passwords.join('\n')
+
         passwordGeneratorOutputMain.classList.remove('appear')
         void passwordGeneratorOutputMain.offsetWidth
         passwordGeneratorOutputMain.classList.add('appear')
