@@ -1,4 +1,4 @@
-import { textError, randomizer, inputWithEnter, download } from './assets.js'
+import { textError, randomizer, inputWithEnter, download, preview } from './assets.js'
 
 const passwordGeneratorOutputMain = document.getElementById('password_generator_output')
 const passwordGeneratorInputLength = document.getElementById('password_generator_input')
@@ -188,7 +188,7 @@ function initPasswordGenerator() {
             }
 
             currentPasswords = passwords
-            passwordGeneratorOutputMain.textContent = passwords.join('\n')
+            preview(passwordGeneratorOutputMain, passwords)
         } catch (error) {
             showError(error.message)
             return

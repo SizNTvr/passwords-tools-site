@@ -59,3 +59,14 @@ export function download(passwords, name) {
 
     setTimeout(() => URL.revokeObjectURL(url), 500)
 }
+
+export function preview(output, passwords) {
+    const PREVIEW_LIMIT = 10
+    const preview = passwords.slice(0, PREVIEW_LIMIT)
+    const remaining = passwords.length - PREVIEW_LIMIT
+    let text = preview.join('\n')
+    if (remaining > 0) {
+        text += `\n ...и еще ${remaining} паролей сгенерировано. Если хотите увидеть полностью, скачайте файл.`
+    }
+    output.textContent = text
+}

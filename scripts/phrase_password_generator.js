@@ -1,4 +1,4 @@
-import { textError, randomizer, pickItem, inputWithEnter, download } from './assets.js'
+import { textError, randomizer, pickItem, inputWithEnter, download, preview } from './assets.js'
 
 const phraseGenerateButton = document.getElementById('phrase_password_generator_start')
 const phraseGeneratorInputLength = document.getElementById('phrase_password_generator_input')
@@ -142,7 +142,8 @@ phraseGenerateButton.addEventListener('click', async () => {
     } finally {
         phraseGenerateButton.disabled = false
     }
-    phraseGeneratorOutputMain.textContent = passphrases.join('\n')
+    
+    preview(phraseGeneratorOutputMain, passphrases)
     phraseGeneratorOutputMain.classList.remove('appear')
     void phraseGeneratorOutputMain.offsetWidth
     phraseGeneratorOutputMain.classList.add('appear')
