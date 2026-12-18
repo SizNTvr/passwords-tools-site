@@ -66,7 +66,7 @@ export function preview(output, passwords) {
     const remaining = passwords.length - PREVIEW_LIMIT
     let text = preview.join('\n')
     if (remaining > 0) {
-        text += `\n ...и еще ${remaining} паролей сгенерировано. Если хотите увидеть полностью, скачайте файл.`
+        text += `\n …и еще ${remaining} паролей сгенерировано. Если хотите увидеть полностью, скачайте файл.`
     }
     output.textContent = text
 }
