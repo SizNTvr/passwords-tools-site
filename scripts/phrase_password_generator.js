@@ -36,7 +36,7 @@ phraseGeneratorButtonClear.addEventListener('click', () => {
 })
 
 phraseGenerateButton.addEventListener('click', async () => {
-    const wordCount   = Number(phraseGeneratorInputLength.value.trim())
+    const wordCount = Number(phraseGeneratorInputLength.value.trim())
     const phraseCount = Number(phraseGeneratorInputCount.value.trim())
 
     if (!validate(wordCount, 1, 16)) {
@@ -100,8 +100,6 @@ if (phrasePasswordButtonDownload) {
         download(currentPasswords.join('\n'), 'phrase-passwords.txt')
     })
 }
-
-const phraseCount = Number(phraseGeneratorInputCount.value)
 
 async function loadWordList() {
     if (cachedWordList) return cachedWordList
