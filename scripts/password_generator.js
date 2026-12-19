@@ -1,4 +1,10 @@
-import { textError, randomizer, inputWithEnter, download, preview } from './assets.js'
+import { textError, 
+        randomizer, 
+        inputWithEnter, 
+        download, 
+        preview, 
+        validate } 
+    from './assets.js'
 
 const passwordGeneratorOutputMain = document.getElementById('password_generator_output')
 const passwordGeneratorInputLength = document.getElementById('password_generator_input')
@@ -50,9 +56,15 @@ function initPasswordGenerator() {
         const includeSpaces = document.getElementById('useSpaces_generator').checked
 
         const passwordLength = Number(passwordGeneratorInputLength.value.trim())
+        const passwordCount = Number(passwordGeneratorInputCount.value.trim())
 
-        if (!Number.isInteger(passwordLength) || passwordLength < 4 || passwordLength > 512) {
-            showError('Длина пароля должна содержать только целые числа от 4 до 512!')
+        if (validate(passwordLength, 8, 512) === false) {
+            showError('Введите целое число больше 0 и меньше 512 в поле длины пароля')
+            return
+        }
+
+        if (validate(passwordCount, 1, 500) === false) {
+            showError('Введите целое число больше 0 и меньше 500 в поле с количеством паролей')
             return
         }
 
@@ -68,17 +80,11 @@ function initPasswordGenerator() {
             showError('Выберите хотя бы один тип символов!')
             return
         }
-
-        if (passwordLength < selectedTypeCount) {
-            showError('Длина пароля не может быть меньше количества выбранных типов символов!')
+        
+        if (selectedTypeCount === 1 && includeSpaces == 1) {
+            showError('Пароль не может состоять только из пробелов')
             return
         }
-        let passwordCount = Number(passwordGeneratorInputCount.value.trim())
-        if (!Number.isInteger(passwordCount) || passwordCount <= 0) {
-            showError('Введите целое число больше 0!')
-            return
-        }
-        passwordCount = Math.min(passwordCount, 500)
 
         const LOWERCASE_VARIANTS = [
             'abcdefghijklmnopqrstuvwxyz',

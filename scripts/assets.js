@@ -74,3 +74,10 @@ export function preview(output, passwords) {
     void output.offsetWidth
     output.classList.add('appear')
 }
+
+export function validate(value, min, max) {
+    if (!Number.isInteger(value) || value < min || value > max) {
+        return false
+    }
+    return true
+}

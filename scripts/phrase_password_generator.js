@@ -1,4 +1,11 @@
-import { textError, randomizer, pickItem, inputWithEnter, download, preview } from './assets.js'
+import { textError, 
+        randomizer, 
+        pickItem, 
+        inputWithEnter, 
+        download, 
+        preview, 
+        validate } 
+    from './assets.js'
 
 const phraseGenerateButton = document.getElementById('phrase_password_generator_start')
 const phraseGeneratorInputLength = document.getElementById('phrase_password_generator_input')
@@ -17,10 +24,40 @@ function showError(err) {
     })
 }
 
-phraseGeneratorButtonClear.addEventListener('click', () => showError(''))
+phraseGenerateButton.addEventListener('click', async () => {
+    const wordCount   = Number(phraseGeneratorInputLength.value.trim())
+    const phraseCount = Number(phraseGeneratorInputCount.value.trim())
 
-const MIN_WORD_COUNT = 1
-const MAX_WORD_COUNT = 16
+    if (!validate(wordCount, 1, 16)) {
+        showError('Введите целое число от 1 до 16 в поле длины пароля')
+        return
+    }
+    if (!validate(phraseCount, 1, 500)) {
+        showError('Введите целое число от 1 до 500 в поле количества паролей')
+        return
+    }
+
+    phraseGenerateButton.disabled = true
+    const passphrases = []
+    try {
+        for (let i = 0; i < phraseCount; i++) {
+            passphrases.push(await buildPassphrase(wordCount))
+        }
+        currentPasswords = passphrases
+    } catch (error) {
+        console.error(error)
+        showError(error.message)
+        return
+    } finally {
+        phraseGenerateButton.disabled = false
+    }
+
+    preview(phraseGeneratorOutputMain, passphrases)
+    phraseGeneratorOutputMain.classList.remove('appear')
+    void phraseGeneratorOutputMain.offsetWidth
+    phraseGeneratorOutputMain.classList.add('appear')
+})
+
 const SEPARATORS = [
     '!', '@', '#', '$', '%', '^', '&', '*',
     '(', ')', '-', '_', '+', '=', '~', '[', 
@@ -53,6 +90,8 @@ if (phrasePasswordButtonDownload) {
     })
 }
 
+const phraseCount = Number(phraseGeneratorInputCount.value)
+
 async function loadWordList() {
     if (cachedWordList) return cachedWordList
 
@@ -80,12 +119,6 @@ async function loadWordList() {
 
 function parseWordCount(rawValue) {
     const wordCount = Number(rawValue)
-
-    if (!Number.isInteger(wordCount) || wordCount < MIN_WORD_COUNT || wordCount > MAX_WORD_COUNT) {
-        showError(`Количество слов может быть только целым числом от ${MIN_WORD_COUNT} до ${MAX_WORD_COUNT}`)
-        return
-    }
-
     return wordCount
 }
 
@@ -116,35 +149,3 @@ async function buildPassphrase(rawValue) {
 
     return passphraseParts.join('')
 }
-
-phraseGenerateButton.addEventListener('click', async () => {
-    phraseGenerateButton.disabled = true
-    const passphrases = []
-
-    try {
-        let phraseCount = Number(phraseGeneratorInputCount.value)
-
-        if (phraseCount <= 0 || !isFinite(phraseCount)) {
-            showError('Введите целое число больше 0')
-            return
-        }
-
-        for(let i = 0; i < phraseCount; i++) {
-            let passphrase = await buildPassphrase(phraseGeneratorInputLength.value)
-            passphrases.push(passphrase)
-        }
-
-        currentPasswords = passphrases
-
-    } catch (error) {
-        console.error(error)
-        showError(error)
-    } finally {
-        phraseGenerateButton.disabled = false
-    }
-    
-    preview(phraseGeneratorOutputMain, passphrases)
-    phraseGeneratorOutputMain.classList.remove('appear')
-    void phraseGeneratorOutputMain.offsetWidth
-    phraseGeneratorOutputMain.classList.add('appear')
-})
