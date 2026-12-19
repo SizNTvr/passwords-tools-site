@@ -91,8 +91,8 @@ function getPluralForm(count, forms) {
 }
 
 function formatDuration(seconds) {
-    if (!isFinite(seconds)) return 'Пароль невозможно взломать'
-    if (seconds >= 31557600000000) return 'Пароль невозможно взломать'
+    if (!isFinite(seconds)) return 'Невозможно взломать'
+    if (seconds >= 31557600000000) return 'Невозможно взломать'
     if (seconds < 1) return 'Мгновенно'
 
     for (const timeUnit of TIME_UNITS) {
@@ -117,8 +117,8 @@ function getAttemptsPluralForm(count) {
 }
 
 function formatAttemptsCount(attempts) {
-    if (!isFinite(attempts)) return 'Пароль невозможно взломать'
-    if (attempts > 1e25) return 'Пароль невозможно взломать'
+    if (!isFinite(attempts)) return 'Невозможно взломать'
+    if (attempts > 1e25) return 'Невозможно взломать'
     return formatLargeAttemptsNumber(attempts)
 }
 
