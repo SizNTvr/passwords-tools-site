@@ -1,4 +1,4 @@
-import { textError, inputWithEnter } from './assets.js'
+import { textError, inputWithEnter, appear } from './assets.js'
 
 const securityCheckInputPassword = document.getElementById('security_check_input')
 const securityCheckButtonStart = document.getElementById('security_check_start')
@@ -165,12 +165,6 @@ function translateFeedback(suggestions) {
     return parts.join('\n')
 }
 
-function replayAppearAnimation(element) {
-    element.classList.remove('appear')
-    void element.offsetWidth
-    element.classList.add('appear')
-}
-
 function resetOutputs() {
     securityCheckOutputStrength.className = 'strenght_bar_fill'
     securityCheckOutputMain.textContent = ''
@@ -189,13 +183,11 @@ function resetAll() {
 function renderStrengthScore(score) {
     securityCheckOutputStrength.className = 'strenght_bar_fill ' + SCORE_CLASSES[score]
     securityCheckOutputMain.textContent = SCORE_LABELS[score]
-    replayAppearAnimation(securityCheckOutputMain)
 }
 
 function renderPasswordEntropy(password) {
     const entropy = Math.floor(password.length * Math.log2(94))
     securityCheckOutputEntropy.textContent = `${entropy} ${getPluralForm(entropy, ['бит', 'бита', 'бит'])}`
-    replayAppearAnimation(securityCheckOutputEntropy)
 }
 
 async function checkPasswordStrength() {
@@ -230,17 +222,19 @@ async function checkPasswordStrength() {
             crackTimesSeconds.offline_slow_hashing_1e4_per_second
         )
 
-        replayAppearAnimation(securityCheckOutputFasthash)
-        replayAppearAnimation(securityCheckOutputSlowhash)
-
         const guessedAttempts = zxcvbnResult.guesses
         const suggestions = zxcvbnResult.feedback?.suggestions ?? []
 
         securityCheckOutputSuggestions.textContent = translateFeedback(suggestions)
-        replayAppearAnimation(securityCheckOutputSuggestions)
-
         securityCheckOutputAttemps.textContent = formatAttemptsCount(guessedAttempts)
-        replayAppearAnimation(securityCheckOutputAttemps)
+
+        appear([securityCheckOutputAttemps, 
+                securityCheckOutputEntropy, 
+                securityCheckOutputFasthash, 
+                securityCheckOutputMain, 
+                securityCheckOutputSlowhash, 
+                securityCheckOutputStrength, 
+                securityCheckOutputSuggestions])
 
     } catch (error) {
         console.error('Ошибка проверки пароля:', error)

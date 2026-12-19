@@ -5,7 +5,8 @@ import { textError,
         download, 
         preview, 
         validate,
-        clearFields } 
+        clearFields, 
+        appear} 
     from './assets.js'
 
 const phraseGenerateButton = document.getElementById('phrase_password_generator_start')
@@ -93,9 +94,7 @@ phraseGenerateButton.addEventListener('click', async () => {
     }
 
     preview(phraseGeneratorOutputMain, passphrases)
-    phraseGeneratorOutputMain.classList.remove('appear')
-    void phraseGeneratorOutputMain.offsetWidth
-    phraseGeneratorOutputMain.classList.add('appear')
+    appear(phraseGeneratorOutputMain)
 })
 
 const SEPARATORS = [

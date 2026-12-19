@@ -1,6 +1,7 @@
 import { textError, 
         inputWithEnter, 
-        clearFields } 
+        clearFields, 
+        appear} 
     from './assets.js'
 
 const breachOutputMain = document.getElementById('breach_check_output')
@@ -37,17 +38,10 @@ function pluralizeTimes(count) {
     return 'раз'
 }
 
-function replayAppearAnimation(element) {
-    element.classList.remove('appear')
-    void element.offsetWidth
-    element.classList.add('appear')
-}
-
 function renderBreachResult(isBreached, count) {
     breachOutputMain.textContent = isBreached
         ? `Ваш пароль найден в утечках ${count} ${pluralizeTimes(count)}. Смените пароль.`
         : 'Ваш пароль не найден в утечках'
-    replayAppearAnimation(breachOutputMain)
 }
 
 async function computeSha1Hex(text) {
@@ -97,11 +91,11 @@ breachButtonStart.addEventListener('click', async () => {
 
     try {
         await checkPasswordBreach(passwordValue)
-        replayAppearAnimation(breachOutputMain)
+        appear(breachOutputMain)
     } catch (error) {
         console.error('Ошибка проверки на утечки:', error)
         showError('Ошибка! Не удалось проверить пароль на утечки.')
-        replayAppearAnimation(breachOutputMain)
+        appear(breachOutputMain)
     } finally {
         breachButtonStart.textContent = defaultButtonText
         breachButtonStart.disabled = false

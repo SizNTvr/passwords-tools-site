@@ -4,7 +4,8 @@ import { textError,
         download, 
         preview, 
         validate,
-        clearFields } 
+        clearFields,
+        appear } 
     from './assets.js'
 
 const passwordGeneratorOutputMain = document.getElementById('password_generator_output')
@@ -209,10 +210,7 @@ function initPasswordGenerator() {
             return
         }
 
-
-        passwordGeneratorOutputMain.classList.remove('appear')
-        void passwordGeneratorOutputMain.offsetWidth
-        passwordGeneratorOutputMain.classList.add('appear')
+        appear(passwordGeneratorOutputMain)
     }
 }
 

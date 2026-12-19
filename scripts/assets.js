@@ -94,3 +94,12 @@ export function validate(value, min, max) {
     }
     return true
 }
+
+export function appear({outputs = []} = {}) {
+    for (const output of outputs) {
+        output.classList.remove('appear')
+        void output.offsetWidth
+        output.classList.add('appear')
+    }
+    return
+}
