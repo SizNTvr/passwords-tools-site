@@ -1,4 +1,4 @@
-export function textError(err, { output, inputs = [], resetValue = '1'} = {}) {
+function resetInputs(inputs, resetValue) {
     for (const item of inputs) {
         if (item instanceof HTMLElement) {
             item.value = resetValue
@@ -6,6 +6,10 @@ export function textError(err, { output, inputs = [], resetValue = '1'} = {}) {
             item.element.value = item.value !== undefined ? item.value : resetValue
         }
     }
+}
+
+export function textError(err, { output, inputs = [], resetValue = '1'} = {}) {
+    resetInputs(inputs, resetValue)
 
     if (!output) return
 
@@ -14,6 +18,15 @@ export function textError(err, { output, inputs = [], resetValue = '1'} = {}) {
     output.classList.remove('appear')
     void output.offsetWidth
     output.classList.add('appear')
+}
+
+export function clearFields({ output, inputs = [], resetValue = '' } = {}) {
+    resetInputs(inputs, resetValue)
+
+    if (!output) return
+
+    output.textContent = ''
+    output.classList.remove('error', 'appear')
 }
 
 export function randomizer(max) {

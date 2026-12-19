@@ -3,7 +3,8 @@ import { textError,
         inputWithEnter, 
         download, 
         preview, 
-        validate } 
+        validate,
+        clearFields } 
     from './assets.js'
 
 const passwordGeneratorOutputMain = document.getElementById('password_generator_output')
@@ -14,7 +15,15 @@ const passwordGeneratorButtonStart = document.getElementById('password_generator
 const passwordGeneratorButtonDownload = document.getElementById('password_generator_download')
 
 if (passwordGeneratorButtonClear) {
-    passwordGeneratorButtonClear.addEventListener('click', () => showError(''))
+    passwordGeneratorButtonClear.addEventListener('click', () => {
+        clearFields({
+            output: passwordGeneratorOutputMain,
+            inputs: [
+                { element: passwordGeneratorInputLength, value: '16' },
+                { element: passwordGeneratorInputCount, value: '1' }
+            ]
+        })
+    })
 }
 
 inputWithEnter(passwordGeneratorInputLength, passwordGeneratorButtonStart)

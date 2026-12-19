@@ -4,7 +4,8 @@ import { textError,
         inputWithEnter, 
         download, 
         preview, 
-        validate } 
+        validate,
+        clearFields } 
     from './assets.js'
 
 const phraseGenerateButton = document.getElementById('phrase_password_generator_start')
@@ -23,6 +24,16 @@ function showError(err) {
         ]
     })
 }
+
+phraseGeneratorButtonClear.addEventListener('click', () => {
+    clearFields({
+        output: phraseGeneratorOutputMain,
+        inputs: [
+            { element: phraseGeneratorInputLength, value: '1' },
+            { element: phraseGeneratorInputCount, value: '1' }
+        ]
+    })
+})
 
 phraseGenerateButton.addEventListener('click', async () => {
     const wordCount   = Number(phraseGeneratorInputLength.value.trim())
@@ -83,7 +94,7 @@ let currentPasswords = null
 if (phrasePasswordButtonDownload) {
     phrasePasswordButtonDownload.addEventListener('click', () => {
         if (!currentPasswords || currentPasswords.length === 0) {
-            passwordGeneratorOutputMain.textContent = 'Пароли не сгенерированы!'
+            phraseGeneratorOutputMain.textContent = 'Пароли не сгенерированы!'
             return
         }
         download(currentPasswords.join('\n'), 'phrase-passwords.txt')

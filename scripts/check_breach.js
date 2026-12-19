@@ -1,23 +1,33 @@
-import { textError, inputWithEnter } from './assets.js'
+import { textError, 
+        inputWithEnter, 
+        clearFields } 
+    from './assets.js'
 
 const breachOutputMain = document.getElementById('breach_check_output')
 const breachButtonStart = document.getElementById('check_breach_start')
 const breachInputPassword = document.getElementById('breach_check_input')
-const breachButtnClear = document.getElementById('breach_check_clear')
+const breachButtonClear = document.getElementById('breach_check_clear')
 
 function showError(err) {
     textError(err, {
-        output: passwordOutputElement,
+        output: breachOutputMain,
         inputs: [
             { element: breachInputPassword, value: '' },
         ]
     })
 }
 
+breachButtonClear.addEventListener('click', () => {
+    clearFields({
+        output: breachOutputMain,
+        inputs: [{ element: breachInputPassword, value: '' }]
+    })
+})
+
 const workerUrl = 'https://siznt.nazaregora-d84.workers.dev'
 const defaultButtonText = breachButtonStart.textContent
 
-breachButtnClear.addEventListener('click', () => showError(''))
+breachButtonClear.addEventListener('click', () => showError(''))
 
 function pluralizeTimes(count) {
     const absoluteCount = Math.abs(count) % 100
