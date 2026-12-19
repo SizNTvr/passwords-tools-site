@@ -15,6 +15,13 @@ const phraseGeneratorOutputMain = document.getElementById('phrase_password_gener
 const phraseGeneratorButtonClear = document.getElementById('phrase_passwords_generator_clear')
 const phrasePasswordButtonDownload = document.getElementById('phrase_password_generator_download')
 
+function getPhraseOptions() {
+    return {
+        useFirstUpper: document.getElementById('useFirstUpper_phraseGenerator').checked,
+        useRandomRegister: document.getElementById('useRandomRegister_phraseGenerator').checked,
+    }
+}
+
 function showError(err) {
     textError(err, {
         output: phraseGeneratorOutputMain,
@@ -35,6 +42,26 @@ phraseGeneratorButtonClear.addEventListener('click', () => {
     })
 })
 
+function toRandomRegister(word) {
+    let newWord = ''
+    for (const ch of word) {
+        newWord += randomizer(2) === 1 ? ch.toUpperCase() : ch.toLowerCase()
+    }
+    return newWord
+}
+ 
+function applyCase(word, { useFirstUpper, useRandomRegister }) {
+    if (!useFirstUpper && !useRandomRegister) return word
+    if (useFirstUpper && !useRandomRegister) {
+        return word[0].toUpperCase() + word.slice(1).toLowerCase()
+    }
+    if (useFirstUpper && useRandomRegister) {
+        return word[0].toUpperCase() + toRandomRegister(word.slice(1))
+    }
+    return toRandomRegister(word)
+}
+
+
 phraseGenerateButton.addEventListener('click', async () => {
     const wordCount = Number(phraseGeneratorInputLength.value.trim())
     const phraseCount = Number(phraseGeneratorInputCount.value.trim())
@@ -48,11 +75,13 @@ phraseGenerateButton.addEventListener('click', async () => {
         return
     }
 
+    const options = getPhraseOptions()
+
     phraseGenerateButton.disabled = true
     const passphrases = []
     try {
         for (let i = 0; i < phraseCount; i++) {
-            passphrases.push(await buildPassphrase(wordCount))
+            passphrases.push(await buildPassphrase(wordCount, options))
         }
         currentPasswords = passphrases
     } catch (error) {
@@ -131,25 +160,21 @@ function parseWordCount(rawValue) {
     return wordCount
 }
 
-function capitalize(word) {
-    return word[0].toUpperCase() + word.slice(1).toLowerCase()
-}
-
-async function buildPassphrase(rawValue) {
+async function buildPassphrase(rawValue, options) {
     const wordCount = parseWordCount(rawValue)
     const wordList = await loadWordList()
     const passphraseParts = []
-    
+
     for (let passwordsCount = 0; passwordsCount < wordCount; passwordsCount++) {
         let randomInt
-        passphraseParts.push(capitalize(pickItem(wordList)))
+        passphraseParts.push(applyCase(pickItem(wordList), options))
         do {
             randomInt = randomizer(10000)
-        } while ((BLACK_LIST.includes(randomInt)));
-        
+        } while (BLACK_LIST.includes(randomInt))
+
         passphraseParts.push(String(randomInt))
         passphraseParts.push(pickItem(SEPARATORS))
-        passphraseParts.push(pickItem(wordList))
+        passphraseParts.push(applyCase(pickItem(wordList), options))
 
         if (wordCount !== 1 && passwordsCount !== wordCount - 1) {
             passphraseParts.push(randomizer(10))
