@@ -20,6 +20,7 @@ function getPhraseOptions() {
     return {
         useFirstUpper: document.getElementById('useFirstUpper_phraseGenerator').checked,
         useRandomRegister: document.getElementById('useRandomRegister_phraseGenerator').checked,
+        useLeadingZeros: document.getElementById('useLeadingZeros_phraseGenerator').checked
     }
 }
 
@@ -159,6 +160,15 @@ function parseWordCount(rawValue) {
     return wordCount
 }
 
+function addLeadingZeros(number, { useLeadingZeros }) {
+    number = String(number)
+    if(useLeadingZeros) {
+        let countLeadingZeros = 4 - number.length
+        return "0".repeat(countLeadingZeros) + number
+    }
+    return number
+}
+
 async function buildPassphrase(rawValue, options) {
     const wordCount = parseWordCount(rawValue)
     const wordList = await loadWordList()
@@ -170,8 +180,8 @@ async function buildPassphrase(rawValue, options) {
         do {
             randomInt = randomizer(10000)
         } while (BLACK_LIST.includes(randomInt))
-
-        passphraseParts.push(String(randomInt))
+        
+        passphraseParts.push(addLeadingZeros(randomInt, options))
         passphraseParts.push(pickItem(SEPARATORS))
         passphraseParts.push(applyCase(pickItem(wordList), options))
 
