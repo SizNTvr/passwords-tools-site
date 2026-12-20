@@ -367,10 +367,20 @@ button:active {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    justify-content: space-between;
     gap: 16px 24px;
     padding: 12px 24px 24px;
     user-select: none;
-    margin-top: 12px;
+    margin-top: 25px;
+    border-bottom: 1px solid var(--border);
+}
+
+.main_settings > label {
+    padding-right: 20px;
+}
+
+.secondary_settings > label {
+    padding-left: 20px;
 }
 
 .custom_checkbox {
@@ -439,7 +449,7 @@ button:active {
     display: flex;
     align-items: center;
     min-height: 80px;
-    padding: 0 24px 24px;
+    padding: 35px 24px 24px;
 
     font-family: monospace;
     font-size: 24px;

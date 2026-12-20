@@ -95,36 +95,40 @@
                 </div>
             </div>
             <div class="settings">
-                <label class="custom_checkbox">
-                    <input type="checkbox" id="useLower_generator" checked>
-                    <span class="checkmark"></span>
-                    Строчные буквы
-                </label>
-                <label class="custom_checkbox">
-                    <input type="checkbox" id="useUpper_generator" checked>
-                    <span class="checkmark"></span>
-                    Заглавные буквы
-                </label>
-                <label class="custom_checkbox">
-                    <input type="checkbox" id="useDigits_generator" checked>
-                    <span class="checkmark"></span>
-                    Цифры
-                </label>
-                <label class="custom_checkbox">
-                    <input type="checkbox" id="useSymbols_generator" checked>
-                    <span class="checkmark"></span>
-                    Символы
-                </label>
-                <label class="custom_checkbox">
-                    <input type="checkbox" id="useSpaces_generator">
-                    <span class="checkmark"></span>
-                    Пробелы
-                </label>
-                <label class="custom_checkbox">
-                    <input type="checkbox" id="useSimilar_generator" checked>
-                    <span class="checkmark"></span>
-                    Похожие символы
-                </label>
+                <div class="main_settings">
+                    <label class="custom_checkbox">
+                        <input type="checkbox" id="useLower_generator" checked>
+                        <span class="checkmark"></span>
+                        Строчные буквы
+                    </label>
+                    <label class="custom_checkbox">
+                        <input type="checkbox" id="useUpper_generator" checked>
+                        <span class="checkmark"></span>
+                        Заглавные буквы
+                    </label>
+                    <label class="custom_checkbox">
+                        <input type="checkbox" id="useDigits_generator" checked>
+                        <span class="checkmark"></span>
+                        Цифры
+                    </label>
+                    <label class="custom_checkbox">
+                        <input type="checkbox" id="useSymbols_generator" checked>
+                        <span class="checkmark"></span>
+                        Символы
+                    </label>
+                </div>
+                <div class="secondary_settings">
+                    <label class="custom_checkbox">
+                        <input type="checkbox" id="useSpaces_generator">
+                        <span class="checkmark"></span>
+                        Пробелы
+                    </label>
+                    <label class="custom_checkbox">
+                        <input type="checkbox" id="useSimilar_generator" checked>
+                        <span class="checkmark"></span>
+                        Похожие символы
+                    </label>
+                </div>
             </div>
             <div class="output">
                 <p id="password_generator_output"></p>
@@ -163,16 +167,20 @@
                 </div>
             </div>
             <div class="settings">
-                <label class="custom_checkbox">
-                    <input type="checkbox" id="useFirstUpper_phraseGenerator" checked>
-                    <span class="checkmark"></span>
-                    Первая заглавная
-                </label>
-                <label class="custom_checkbox">
-                    <input type="checkbox" id="useRandomRegister_phraseGenerator">
-                    <span class="checkmark"></span>
-                    Случайный регистр
-                </label>
+                <div class="main_setttings">
+                    <label class="custom_checkbox">
+                        <input type="checkbox" id="useRandomRegister_phraseGenerator">
+                        <span class="checkmark"></span>
+                        Случайный регистр
+                    </label>
+                </div>
+                <div class="secondary_settings">
+                    <label class="custom_checkbox">
+                        <input type="checkbox" id="useFirstUpper_phraseGenerator" checked>
+                        <span class="checkmark"></span>
+                        Первая заглавная
+                    </label>                    
+                </div>
             </div>
             <div class="output">
                 <p id="phrase_password_generator_output"></p>
