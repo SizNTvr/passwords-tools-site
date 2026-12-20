@@ -165,7 +165,19 @@ function translateFeedback(suggestions) {
     return parts.join('\n')
 }
 
+function clearErrorState() {
+    [   securityCheckOutputMain,
+        securityCheckOutputEntropy,
+        securityCheckOutputSlowhash,
+        securityCheckOutputFasthash,
+        securityCheckOutputAttemps,
+        securityCheckOutputSuggestions,
+        securityCheckInputPassword,
+    ].forEach(el => el.classList.remove('error'))
+}
+
 function resetOutputs() {
+    clearErrorState()
     securityCheckOutputStrength.className = 'strenght_bar_fill'
     securityCheckOutputMain.textContent = ''
     securityCheckOutputEntropy.textContent = ''
@@ -208,6 +220,7 @@ async function checkPasswordStrength() {
         return
     }
 
+    clearErrorState()
     renderPasswordEntropy(passwordValue)
 
     try {
