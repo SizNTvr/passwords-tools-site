@@ -83,12 +83,16 @@
         <div class="card">
             <div class="caption" id="passwords_generator">Генератор паролей</div>
             <div class="input_class">
-                <input type="text" class="input_length" id="password_generator_input" value="16" placeholder="Символы" inputmode="numeric" pattern="[0-9]*">
-                <input type="text" class="input_length" id="password_generator_count" value="1" placeholder="Пароли" inputmode="numeric" pattern="[0-9]*">
-                <button id="password_generator_start">Сгенерировать</button>
-                <button id="password_generator_copy" class="copy_button">Скопировать</button>
-                <button id="password_generator_download">Скачать</button>
-                <button id="password_generator_clear">Очистить</button>
+                <div class="inputs">
+                    <input type="text" class="input_length" id="password_generator_input" value="16" placeholder="Символы" inputmode="numeric" pattern="[0-9]*">
+                    <input type="text" class="input_length" id="password_generator_count" value="1" placeholder="Пароли" inputmode="numeric" pattern="[0-9]*">
+                    <button id="password_generator_start" class="generate">Сгенерировать</button>
+                </div>
+                <div class="buttons">
+                    <button id="password_generator_copy" class="copy_button">Скопировать</button>
+                    <button id="password_generator_download">Скачать</button>
+                    <button class="clear" id="password_generator_clear">Очистить</button>
+                </div>
             </div>
             <div class="settings">
                 <label class="custom_checkbox">
@@ -147,12 +151,16 @@
         <div class="card">
             <div class="caption" id="phrase_passwords_generator">Генератор фразовых паролей</div>
             <div class="input_class">
-                <input type="text" value="1" class="input_length" id="phrase_password_generator_input" placeholder="Слова" inputmode="numeric" pattern="[0-9]*">
-                <input type="text" value="1" class="input_length" id="phrase_password_generator_count" placeholder="Пароли" inputmode="numeric" pattern="[0-9]*">
-                <button id="phrase_password_generator_start">Сгенерировать</button>
-                <button id="phrase_password_generator_copy">Скопировать</button>
-                <button id="phrase_password_generator_download">Скачать</button>
-                <button id="phrase_passwords_generator_clear">Очистить</button>
+                <div class="inputs">
+                    <input type="text" value="1" class="input_length" id="phrase_password_generator_input" placeholder="Слова" inputmode="numeric" pattern="[0-9]*">
+                    <input type="text" value="1" class="input_length" id="phrase_password_generator_count" placeholder="Пароли" inputmode="numeric" pattern="[0-9]*">
+                    <button id="phrase_password_generator_start" class="generate">Сгенерировать</button>
+                </div>
+                <div class="buttons">
+                    <button id="phrase_password_generator_copy">Скопировать</button>
+                    <button id="phrase_password_generator_download">Скачать</button>
+                    <button class="clear" id="phrase_passwords_generator_clear">Очистить</button>
+                </div>
             </div>
             <div class="settings">
                 <label class="custom_checkbox">
@@ -186,9 +194,13 @@
         <div class="card">
             <div class="caption" id="security_check">Проверка стойкости</div>
             <div class="input_class">
-                <input type="text" placeholder="Введите пароль" id="security_check_input" autocomplete="new-password" spellcheck="false" autocapitalize="off" autocorrect="off">
-                <button id="security_check_start">Проверить</button>
-                <button id="security_check_clear">Очистить</button>
+                <div class="inputs">
+                    <input type="text" placeholder="Введите пароль" id="security_check_input" autocomplete="new-password" spellcheck="false" autocapitalize="off" autocorrect="off">
+                    <button id="security_check_start" class="generate">Проверить</button>
+                </div>
+                <div class="buttons">
+                    <button class="clear" id="security_check_clear">Очистить</button>
+                </div>
             </div>
             <div class="output">
                 <div class="strenght_bar_all">
@@ -222,9 +234,13 @@
         <div class="card">
             <div class="caption" id="breach_check">Проверка на утечку</div>
             <div class="input_class">
-                <input type="text" placeholder="Введите пароль" id="breach_check_input" autocomplete="new-password" spellcheck="false" autocapitalize="off" autocorrect="off">
-                <button id="check_breach_start">Проверить</button>
-                <button id="breach_check_clear">Очистить</button>
+                <div class="inputs">
+                    <input type="text" placeholder="Введите пароль" id="breach_check_input" autocomplete="new-password" spellcheck="false" autocapitalize="off" autocorrect="off">
+                    <button id="check_breach_start" class="generate">Проверить</button>
+                </div>
+                <div class="buttons">
+                    <button class="clear" id="breach_check_clear">Очистить</button>
+                </div>
             </div>
             <div class="output">
                 <p id="breach_check_output"></p>
