@@ -190,8 +190,8 @@ h1 {
     border-radius: 16px;
     background-color: var(--card);
     box-shadow:
-        0 1px 0 rgba(255, 255, 255, 0.03) inset,
-        0 10px 30px -12px rgba(0, 0, 0, 0.25);
+        0 4px 6px -1px rgba(0, 0, 0, 0.02),
+        0 2px 4px -1px rgba(0, 0, 0, 0.02);
 }
 
 .caption {
@@ -206,6 +206,14 @@ h1 {
 
 
 /* ВВОД И КНОПКИ */
+
+.input_class {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    padding: 24px 24px 12px;
+}
 
 input {
     width: 100%;
@@ -227,6 +235,12 @@ input:focus {
     border-color: var(--akcent);
     box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
     transform: translateY(-1.5px);
+}
+
+.input_length {
+    width: 100%;
+    max-width: 75px;
+    text-align: center;
 }
 
 button {
@@ -280,146 +294,14 @@ button:active {
 }
 
 
-/* --- Панель параметров --- */
-
-.generator-panel {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 20px 24px 8px;
-}
-
-.field-group {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-}
-
-.field-group--wide {
-    flex: 1 1 260px;
-}
-
-.field {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
-
-.field--wide {
-    flex: 1 1 260px;
-    min-width: 200px;
-}
-
-.field-label {
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--explanations);
-}
-
-.field input {
-    width: 120px;
-    max-width: 120px;
-    height: 44px;
-    padding: 0 14px;
-    text-align: center;
-    font-weight: 600;
-    background-color: var(--background);
-}
-
-.field--wide input {
-    width: 100%;
-    max-width: 100%;
-    text-align: left;
-    font-family: monospace;
-    font-weight: 500;
-    font-size: 15px;
-}
-
-.field input.input_length {
-    width: 120px;
-    max-width: 120px;
-    text-align: center;
-}
-
-.field--wide input.input_length {
-    width: 100%;
-    max-width: 100%;
-    text-align: left;
-}
-
-
-/* --- Кнопки действий --- */
-
-.actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
-
-.btn-primary {
-    border-color: var(--akcent);
-    background-color: var(--akcent);
-    color: #FFFFFF;
-    font-weight: 600;
-}
-
-.btn-primary:hover {
-    border-color: var(--akcent);
-    background-color: var(--akcent);
-    color: #FFFFFF;
-    filter: brightness(1.08);
-    transform: translateY(-1.5px);
-}
-
-[data-theme="dark"] .btn-primary:hover {
-    background-color: var(--akcent);
-    color: var(--ink);
-}
-
-.btn-ghost {
-    border-color: transparent;
-    background-color: transparent;
-    color: var(--explanations);
-}
-
-.btn-ghost:hover {
-    border-color: rgba(239, 68, 68, 0.35);
-    background-color: rgba(239, 68, 68, 0.12);
-    color: #EF4444;
-    transform: translateY(-1.5px);
-}
-
-[data-theme="dark"] .btn-ghost:hover {
-    border-color: rgba(239, 68, 68, 0.4);
-    background-color: rgba(239, 68, 68, 0.15);
-    color: #F87171;
-}
-
-
-/* НАСТРОЙКИ (ЧЕКБОКСЫ-«ПИЛЮЛИ») */
-
-.settings-block {
-    padding: 0 24px 8px;
-}
-
-.settings-title {
-    margin-bottom: 10px;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--explanations);
-}
+/* НАСТРОЙКИ */
 
 .settings {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
+    gap: 16px 24px;
+    padding: 12px 24px 24px;
     user-select: none;
 }
 
@@ -427,7 +309,7 @@ button:active {
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    font-size: 14px;
+    font-size: 16px;
     color: var(--captions);
     cursor: pointer;
 }
@@ -444,11 +326,11 @@ button:active {
     position: relative;
     display: inline-block;
 
-    width: 16px;
-    height: 16px;
+    width: 20px;
+    height: 20px;
 
     border: 1.5px solid #D1D5DB;
-    border-radius: 5px;
+    border-radius: 6px;
     background-color: var(--card);
 
     transition: all 0.2s ease;
@@ -466,12 +348,12 @@ button:active {
 .checkmark::after {
     content: "";
     position: absolute;
-    left: 5px;
-    top: 1px;
+    left: 6px;
+    top: 2px;
 
     display: none;
-    width: 4px;
-    height: 8px;
+    width: 5px;
+    height: 10px;
 
     border: solid #FFFFFF;
     border-width: 0 2px 2px 0;
@@ -482,80 +364,20 @@ button:active {
     display: block;
 }
 
-/* Пилюли */
-.settings-block .custom_checkbox {
-    padding: 7px 12px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background-color: var(--background);
-    font-size: 14px;
-    transition: border-color 0.2s ease, background-color 0.2s ease;
-}
-
-.settings-block .custom_checkbox:hover {
-    border-color: var(--akcent);
-}
-
-.settings-block .custom_checkbox:has(input:checked) {
-    border-color: var(--akcent);
-    background-color: color-mix(in srgb, var(--akcent) 14%, transparent);
-}
-
 
 /* ВЫВОД И АНИМАЦИЯ ПОЯВЛЕНИЯ */
 
-.output-window {
-    margin: 12px 24px 24px;
-    padding: 16px 20px;
-    min-height: 76px;
-    border: 1px solid var(--border);
-    border-radius: 10px;
-    background-color: var(--background);
+.output {
     display: flex;
     align-items: center;
-    word-break: break-all;
+    min-height: 80px;
+    padding: 0 24px 24px;
 
     font-family: monospace;
     font-size: 24px;
     font-weight: 600;
     color: var(--akcent);
-}
-
-.output-window > p {
-    margin: 0;
-}
-
-.output-window > p:empty::before {
-    content: attr(data-placeholder);
-    color: var(--explanations);
-    font-family: var(--font);
-    font-size: 15px;
-    font-weight: 400;
-    opacity: 0.75;
-}
-
-#strenght_bar_caption:empty::before {
-    content: "Введите пароль и нажмите «Проверить»";
-    color: var(--explanations);
-    font-family: var(--font);
-    font-size: 15px;
-    font-weight: 400;
-    opacity: 0.75;
-}
-
-.output-window--result {
-    flex-direction: column;
-    align-items: stretch;
-    gap: 20px;
-    font-family: var(--font);
-    font-size: 16px;
-    font-weight: 400;
-    color: var(--captions);
-    word-break: normal;
-}
-
-.output-window--result .minicards {
-    margin-top: 0;
+    word-break: break-all;
 }
 
 @keyframes password-appear {
@@ -610,7 +432,6 @@ button:active {
     color: #EF4444;
     animation: password-appear 0.52s ease;
 }
-
 
 /* МИНИ-КАРТОЧКИ */
 
@@ -797,18 +618,6 @@ footer a:hover {
     color: var(--card);
 }
 
-[data-theme="dark"] .btn-primary:hover {
-    border-color: var(--akcent);
-    background-color: var(--akcent);
-    color: var(--ink);
-}
-
-[data-theme="dark"] .btn-ghost:hover {
-    border-color: rgba(239, 68, 68, 0.4);
-    background-color: rgba(239, 68, 68, 0.15);
-    color: #F87171;
-}
-
 [data-theme="dark"] .checkmark {
     border-color: #475569;
 }
@@ -816,10 +625,6 @@ footer a:hover {
 [data-theme="dark"] input {
     background-color: var(--card);
     color: var(--ink);
-}
-
-[data-theme="dark"] .field input {
-    background-color: var(--background);
 }
 
 [data-theme="dark"] input:focus {
@@ -907,6 +712,11 @@ footer {
         margin-bottom: 60px;
     }
 
+    .output {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
     nav {
         width: 100%;
         max-width: 100%;
@@ -981,34 +791,20 @@ footer {
         font-size: 18px;
     }
 
-    .generator-panel {
-        padding: 16px 16px 4px;
-        align-items: stretch;
+    .input_class {
+        gap: 8px;
+        padding: 16px 16px 8px;
     }
 
-    .field-group,
-    .actions {
-        width: 100%;
-    }
-
-    .field {
-        flex: 1 1 120px;
-    }
-
-    .field input,
-    .field input.input_length {
-        width: 100%;
+    .input_class input {
+        flex: 1 1 100%;
         max-width: 100%;
+        font-size: 16px;
     }
 
-    .field--wide,
-    .field-group--wide {
-        flex-basis: 100%;
-        width: 100%;
-    }
-
-    .actions button {
+    .input_class button {
         flex: 1 1 auto;
+        height: 44px;
         padding: 0 14px;
         font-size: 15px;
     }
@@ -1018,28 +814,31 @@ footer {
         min-width: 0;
     }
 
-    .settings-block {
-        padding: 0 16px 4px;
-    }
-
     .settings {
-        gap: 6px;
+        gap: 10px 16px;
+        padding: 8px 16px 16px;
     }
 
     .custom_checkbox {
-        font-size: 14px;
+        font-size: 15px;
     }
 
-    .output-window {
-        margin: 8px 16px 16px;
-        padding: 12px 14px;
-        min-height: 56px;
+    .checkmark {
+        width: 18px;
+        height: 18px;
+    }
+
+    .checkmark::after {
+        left: 5px;
+        top: 2px;
+        width: 5px;
+        height: 9px;
+    }
+
+    .output {
+        min-height: 60px;
+        padding: 0 16px 20px;
         font-size: 18px;
-    }
-
-    .output-window > p:empty::before,
-    #strenght_bar_caption:empty::before {
-        font-size: 14px;
     }
 
     .minicards {
@@ -1110,13 +909,18 @@ footer {
         width: 100%;
     }
 
-    .actions button {
+    .input_class button {
         flex: 1 1 100%;
     }
 
     #header {
         font-size: 18px;
     }
+}
+
+/* --- Очень узкие экраны. до 360px --- */
+
+@media (max-width: 360px) {
     nav a,
     nav li {
         white-space: normal;

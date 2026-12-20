@@ -82,70 +82,51 @@
         
         <div class="card">
             <div class="caption" id="passwords_generator">Генератор паролей</div>
-
-            <div class="generator-panel">
-                <div class="field-group">
-                    <label class="field" for="password_generator_input">
-                        <span class="field-label">Длина пароля</span>
-                        <input type="text" class="input_length" id="password_generator_input"
-                            value="16" placeholder="4–512" inputmode="numeric" pattern="[0-9]*">
-                    </label>
-
-                    <label class="field" for="password_generator_count">
-                        <span class="field-label">Количество</span>
-                        <input type="text" class="input_length" id="password_generator_count"
-                            value="1" placeholder="Сколько штук" inputmode="numeric" pattern="[0-9]*">
-                    </label>
-                </div>
-
-                <div class="actions">
-                    <button id="password_generator_start" class="btn-primary">Сгенерировать</button>
-                    <button id="password_generator_copy" class="copy_button">Скопировать</button>
-                    <button id="password_generator_download">Скачать</button>
-                    <button id="password_generator_clear" class="btn-ghost">Очистить</button>
-                </div>
+            <div class="input_class">
+                <input type="text" class="input_length" id="password_generator_input" value="16" placeholder="Символы" inputmode="numeric" pattern="[0-9]*">
+                <input type="text" class="input_length" id="password_generator_count" value="1" placeholder="Пароли" inputmode="numeric" pattern="[0-9]*">
+                <button id="password_generator_start">Сгенерировать</button>
+                <button id="password_generator_copy" class="copy_button">Скопировать</button>
+                <button id="password_generator_download">Скачать</button>
+                <button id="password_generator_clear">Очистить</button>
             </div>
-
-            <div class="settings-block">
-                <div class="settings-title">Какие символы использовать</div>
-                <div class="settings">
-                    <label class="custom_checkbox">
-                        <input type="checkbox" id="useLower_generator" checked>
-                        <span class="checkmark"></span>
-                        Строчные буквы
-                    </label>
-                    <label class="custom_checkbox">
-                        <input type="checkbox" id="useUpper_generator" checked>
-                        <span class="checkmark"></span>
-                        Заглавные буквы
-                    </label>
-                    <label class="custom_checkbox">
-                        <input type="checkbox" id="useDigits_generator" checked>
-                        <span class="checkmark"></span>
-                        Цифры
-                    </label>
-                    <label class="custom_checkbox">
-                        <input type="checkbox" id="useSymbols_generator" checked>
-                        <span class="checkmark"></span>
-                        Символы
-                    </label>
-                    <label class="custom_checkbox">
-                        <input type="checkbox" id="useSpaces_generator">
-                        <span class="checkmark"></span>
-                        Пробелы
-                    </label>
-                    <label class="custom_checkbox">
-                        <input type="checkbox" id="useSimilar_generator" checked>
-                        <span class="checkmark"></span>
-                        Похожие символы
-                    </label>
-                </div>
+            <div class="settings">
+                <label class="custom_checkbox">
+                    <input type="checkbox" id="useLower_generator" checked>
+                    <span class="checkmark"></span>
+                    Строчные буквы
+                </label>
+                <label class="custom_checkbox">
+                    <input type="checkbox" id="useUpper_generator" checked>
+                    <span class="checkmark"></span>
+                    Заглавные буквы
+                </label>
+                <label class="custom_checkbox">
+                    <input type="checkbox" id="useDigits_generator" checked>
+                    <span class="checkmark"></span>
+                    Цифры
+                </label>
+                <label class="custom_checkbox">
+                    <input type="checkbox" id="useSymbols_generator" checked>
+                    <span class="checkmark"></span>
+                    Символы
+                </label>
+                <label class="custom_checkbox">
+                    <input type="checkbox" id="useSpaces_generator">
+                    <span class="checkmark"></span>
+                    Пробелы
+                </label>
+                <label class="custom_checkbox">
+                    <input type="checkbox" id="useSimilar_generator" checked>
+                    <span class="checkmark"></span>
+                    Похожие символы
+                </label>
             </div>
-
-            <div class="output output-window">
-                <p id="password_generator_output" data-placeholder="Пароль появится здесь…"></p>
+            <div class="output">
+                <p id="password_generator_output"></p>
             </div>
         </div>
+
 
         <p class="explanation">
             Отметьте галочками, какие символы должны быть в пароле: строчные и заглавные буквы, цифры,
@@ -165,48 +146,28 @@
 
         <div class="card">
             <div class="caption" id="phrase_passwords_generator">Генератор фразовых паролей</div>
-
-            <div class="generator-panel">
-                <div class="field-group">
-                    <label class="field" for="phrase_password_generator_input">
-                        <span class="field-label">Слов в пароле</span>
-                        <input type="text" value="1" class="input_length" id="phrase_password_generator_input"
-                            placeholder="1–16" inputmode="numeric" pattern="[0-9]*">
-                    </label>
-
-                    <label class="field" for="phrase_password_generator_count">
-                        <span class="field-label">Количество</span>
-                        <input type="text" value="1" class="input_length" id="phrase_password_generator_count"
-                            placeholder="Сколько штук" inputmode="numeric" pattern="[0-9]*">
-                    </label>
-                </div>
-
-                <div class="actions">
-                    <button id="phrase_password_generator_start" class="btn-primary">Сгенерировать</button>
-                    <button id="phrase_password_generator_copy" class="copy_button">Скопировать</button>
-                    <button id="phrase_password_generator_download">Скачать</button>
-                    <button id="phrase_passwords_generator_clear" class="btn-ghost">Очистить</button>
-                </div>
+            <div class="input_class">
+                <input type="text" value="1" class="input_length" id="phrase_password_generator_input" placeholder="Слова" inputmode="numeric" pattern="[0-9]*">
+                <input type="text" value="1" class="input_length" id="phrase_password_generator_count" placeholder="Пароли" inputmode="numeric" pattern="[0-9]*">
+                <button id="phrase_password_generator_start">Сгенерировать</button>
+                <button id="phrase_password_generator_copy">Скопировать</button>
+                <button id="phrase_password_generator_download">Скачать</button>
+                <button id="phrase_passwords_generator_clear">Очистить</button>
             </div>
-
-            <div class="settings-block">
-                <div class="settings-title">Регистр букв</div>
-                <div class="settings">
-                    <label class="custom_checkbox">
-                        <input type="checkbox" id="useFirstUpper_phraseGenerator" checked>
-                        <span class="checkmark"></span>
-                        Первая заглавная
-                    </label>
-                    <label class="custom_checkbox">
-                        <input type="checkbox" id="useRandomRegister_phraseGenerator">
-                        <span class="checkmark"></span>
-                        Случайный регистр
-                    </label>
-                </div>
+            <div class="settings">
+                <label class="custom_checkbox">
+                    <input type="checkbox" id="useFirstUpper_phraseGenerator" checked>
+                    <span class="checkmark"></span>
+                    Первая заглавная
+                </label>
+                <label class="custom_checkbox">
+                    <input type="checkbox" id="useRandomRegister_phraseGenerator">
+                    <span class="checkmark"></span>
+                    Случайный регистр
+                </label>
             </div>
-
-            <div class="output output-window">
-                <p id="phrase_password_generator_output" data-placeholder="Фразовый пароль появится здесь…"></p>
+            <div class="output">
+                <p id="phrase_password_generator_output"></p>
             </div>
         </div>
 
@@ -224,25 +185,12 @@
 
         <div class="card">
             <div class="caption" id="security_check">Проверка стойкости</div>
-
-            <div class="generator-panel">
-                <div class="field-group field-group--wide">
-                    <label class="field field--wide" for="security_check_input">
-                        <span class="field-label">Пароль</span>
-                        <input type="text" id="security_check_input"
-                            placeholder="Введите пароль"
-                            autocomplete="new-password" spellcheck="false"
-                            autocapitalize="off" autocorrect="off">
-                    </label>
-                </div>
-
-                <div class="actions">
-                    <button id="security_check_start" class="btn-primary">Проверить</button>
-                    <button id="security_check_clear" class="btn-ghost">Очистить</button>
-                </div>
+            <div class="input_class">
+                <input type="text" placeholder="Введите пароль" id="security_check_input" autocomplete="new-password" spellcheck="false" autocapitalize="off" autocorrect="off">
+                <button id="security_check_start">Проверить</button>
+                <button id="security_check_clear">Очистить</button>
             </div>
-
-            <div class="output output-window output-window--result">
+            <div class="output">
                 <div class="strenght_bar_all">
                     <div id="strenght_bar">
                         <div class="strenght_bar_fill"></div>
@@ -250,32 +198,15 @@
                     <div id="strenght_bar_caption"></div>
                     <div id="suggestions_output"></div>
                 </div>
-
                 <div class="minicards">
-                    <div class="minicard">
-                        <span class="caption_minicard">Энтропия</span>
-                        <p id="security_check_entropy"></p>
-                        <span class="mini_explanation">длина × log₂(94)</span>
-                    </div>
-                    <div class="minicard">
-                        <span class="caption_minicard">Медленный хеш</span>
-                        <p id="security_check_slow_hash"></p>
-                        <span class="mini_explanation">(10 тыс./с)</span>
-                    </div>
-                    <div class="minicard">
-                        <span class="caption_minicard">Быстрый хеш</span>
-                        <p id="security_check_fast_hash"></p>
-                        <span class="mini_explanation">(10 млрд/с)</span>
-                    </div>
-                    <div class="minicard">
-                        <span class="caption_minicard">Попытки</span>
-                        <p id="security_check_attemps"></p>
-                        <span class="mini_explanation">Примерное кол-во</span>
-                    </div>
+                    <div class="minicard"><span class="caption_minicard">Энтропия</span><p id="security_check_entropy"></p><span class="mini_explanation">длина × log₂(94)</span></div>
+                    <div class="minicard"><span class="caption_minicard">Медленный хеш</span><p id="security_check_slow_hash"></p><span class="mini_explanation">(10 тыс./с)</span></div>
+                    <div class="minicard"><span class="caption_minicard">Быстрый хеш</span><p id="security_check_fast_hash"></p><span class="mini_explanation">(10 млрд/с)</span></div>
+                    <div class="minicard"><span class="caption_minicard">Попытки</span><p id="security_check_attemps"></p><span class="mini_explanation">Примерное кол-во</span></div>
                 </div>
             </div>
         </div>
-        
+
         <p class="explanation">
         Введите пароль и нажмите «Проверить» (или Enter). Сайт покажет полосу надёжности и оценит
         пароль по шкале от «Очень слабый» до «Очень сильный». Ниже Вы увидите четыре карточки:
@@ -290,26 +221,13 @@
 
         <div class="card">
             <div class="caption" id="breach_check">Проверка на утечку</div>
-
-            <div class="generator-panel">
-                <div class="field-group field-group--wide">
-                    <label class="field field--wide" for="breach_check_input">
-                        <span class="field-label">Пароль</span>
-                        <input type="text" id="breach_check_input"
-                            placeholder="Введите пароль"
-                            autocomplete="new-password" spellcheck="false"
-                            autocapitalize="off" autocorrect="off">
-                    </label>
-                </div>
-
-                <div class="actions">
-                    <button id="check_breach_start" class="btn-primary">Проверить</button>
-                    <button id="breach_check_clear" class="btn-ghost">Очистить</button>
-                </div>
+            <div class="input_class">
+                <input type="text" placeholder="Введите пароль" id="breach_check_input" autocomplete="new-password" spellcheck="false" autocapitalize="off" autocorrect="off">
+                <button id="check_breach_start">Проверить</button>
+                <button id="breach_check_clear">Очистить</button>
             </div>
-
-            <div class="output output-window">
-                <p id="breach_check_output" data-placeholder="Результат проверки появится здесь…"></p>
+            <div class="output">
+                <p id="breach_check_output"></p>
             </div>
         </div>
 
