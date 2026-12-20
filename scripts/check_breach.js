@@ -28,8 +28,6 @@ breachButtonClear.addEventListener('click', () => {
 const workerUrl = 'https://siznt.nazaregora-d84.workers.dev'
 const defaultButtonText = breachButtonStart.textContent
 
-breachButtonClear.addEventListener('click', () => showError(''))
-
 function pluralizeTimes(count) {
     const absoluteCount = Math.abs(count) % 100
     const lastDigit = absoluteCount % 10

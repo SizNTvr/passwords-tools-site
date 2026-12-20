@@ -95,11 +95,16 @@ export function validate(value, min, max) {
     return true
 }
 
-export function appear({outputs = []} = {}) {
+export function appear(outputs = []) {
+    if (outputs instanceof HTMLElement) {
+        outputs = [outputs]
+    } else if (outputs && !Array.isArray(outputs) && Array.isArray(outputs.outputs)) {
+        outputs = outputs.outputs
+    }
+
     for (const output of outputs) {
         output.classList.remove('appear')
-        void output.offsetWidth
+        void output.offsetWidth      // принудительный reflow
         output.classList.add('appear')
     }
-    return
 }
