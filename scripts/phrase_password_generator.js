@@ -16,3 +16,8 @@ const phraseGeneratorOutputMain = document.getElementById('phrase_password_gener
 const phraseGeneratorButtonClear = document.getElementById('phrase_passwords_generator_clear')
 const phrasePasswordButtonDownload = document.getElementById('phrase_password_generator_download')
 
+const options = {
+    RandomRegister: document.getElementById('useRandomRegister_phraseGenerator').checked,
+    FirstUpper: document.getElementById('useFirstUpper_phraseGenerator').checked,
+    LeadingZeros: document.getElementById('useLeadingZeros_phraseGenerator').checked,
+}
