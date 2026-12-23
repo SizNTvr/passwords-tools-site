@@ -375,12 +375,12 @@ button:active {
     border-bottom: 1px solid var(--border);
 }
 
-.main_settings > label {
-    padding-right: 20px;
-}
-
-.secondary_settings > label {
-    padding-left: 20px;
+.main_settings,
+.secondary_settings {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
 }
 
 .custom_checkbox {
@@ -867,6 +867,18 @@ footer {
         flex: 1 1 auto;
     }
 
+    .settings {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        padding: 8px 16px 16px;
+    }
+
+    .main_settings,
+    .secondary_settings {
+        gap: 10px 16px;
+    }
+
     body {
         font-size: 15px;
     }
@@ -967,6 +979,10 @@ footer {
         min-height: 96px;
         padding: 12px;
         gap: 6px;
+    }
+
+    .output > p {
+        padding-block: 20px;
     }
 
     .caption_minicard {
