@@ -963,12 +963,6 @@ footer {
         height: 9px;
     }
 
-    .output {
-        min-height: 60px;
-        padding: 0 16px 20px;
-        font-size: 18px;
-    }
-
     .minicards {
         gap: 10px;
         margin-top: 16px;
@@ -983,6 +977,8 @@ footer {
 
     .output > p {
         padding-block: 20px;
+        min-height: 60px;
+        font-size: 19px;
     }
 
     .caption_minicard {
