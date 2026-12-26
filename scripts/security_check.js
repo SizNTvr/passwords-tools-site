@@ -1,16 +1,5 @@
 import { textError, inputWithEnter, appear } from './assets.js'
 
-const securityCheckInputPassword = document.getElementById('security_check_input')
-const securityCheckButtonStart = document.getElementById('security_check_start')
-const securityCheckButtonClear = document.getElementById('security_check_clear')
-const securityCheckOutputStrength = document.querySelector('#strenght_bar .strenght_bar_fill')
-const securityCheckOutputMain = document.getElementById('strenght_bar_caption')
-const securityCheckOutputEntropy = document.getElementById('security_check_entropy')
-const securityCheckOutputSlowhash = document.getElementById('security_check_slow_hash')
-const securityCheckOutputFasthash = document.getElementById('security_check_fast_hash')
-const securityCheckOutputAttemps = document.getElementById('security_check_attemps')
-const securityCheckOutputSuggestions = document.getElementById('suggestions_output')
-
 const MAX_PASSWORD_LENGTH = 100
 
 const SCORE_LABELS = [
@@ -32,36 +21,23 @@ const TIME_UNITS = [
     { maxSeconds: 315576000, secondsInUnit: 31557600, forms: ['год', 'года', 'лет'] },
     { maxSeconds: 3155760000, secondsInUnit: 315576000, forms: ['десятилетие', 'десятилетия', 'десятилетий'] },
     { maxSeconds: 31557600000, secondsInUnit: 3155760000, forms: ['век', 'века', 'веков'] },
-    { maxSeconds: 3155760000000, secondsInUnit: 31557600000, forms: ['тысячелетие', 'тысячелетия', 'тысячелетий'] },
+    { maxSeconds: 3155760000000, secondsInUnit: 31557600000, forms: ['тысячелетие', 'тысячелетия', 'тысячелетий'] }
 ]
 
 const SUGGESTIONS = {
-    'Use a few words, avoid common phrases':
-        'Лучше взять несколько слов. Только не общие фразы, их проверяют первыми.',
-    'No need for symbols, digits, or uppercase letters':
-        'Заглавные буквы, цифры и знаки не обязательны. Иногда можно обойтись и без них.',
-    'Add another word or two. Uncommon words are better.':
-        'Добавьте ещё слово или два. Редкие слова надёжнее обычных.',
-    'Capitalization doesn\'t help very much':
-        'Заглавные буквы мало помогают. Лучше сделать пароль длиннее.',
-    'All-uppercase is almost as easy to guess as all-lowercase':
-        'Пароль из одних заглавных букв подобрать почти так же легко, как из маленьких.',
-    'Reversed words aren\'t much harder to guess':
-        'Слова задом наперёд подбирают почти так же быстро, как обычные.',
-    'Predictable substitutions like \'@\' instead of \'a\' don\'t help very much':
-        'Замены вроде @ вместо a или $ вместо s взломщики знают наизусть.',
-    'Use a longer keyboard pattern with more turns':
-        'Сделайте пароль длиннее и без простых дорожек по клавиатуре, вроде qwerty.',
-    'Avoid repeated words and characters':
-        'Не повторяйте одни и те же символы и слова.',
-    'Avoid sequences':
-        'Не берите подряд идущие символы с клавиатуры, вроде qwerty или 12345.',
-    'Avoid recent years':
-        'Не берите недавние годы.',
-    'Avoid years that are associated with you':
-        'Не берите годы и даты, которые связаны с вами. Например, год рождения.',
-    'Avoid dates and years that are associated with you':
-        'Не берите годы и даты, которые связаны с вами. Например, день рождения.',
+    'Use a few words, avoid common phrases': 'Лучше взять несколько слов. Только не общие фразы, их проверяют первыми.',
+    'No need for symbols, digits, or uppercase letters': 'Заглавные буквы, цифры и знаки не обязательны. Иногда можно обойтись и без них.',
+    'Add another word or two. Uncommon words are better.': 'Добавьте ещё слово или два. Редкие слова надёжнее обычных.',
+    'Capitalization doesn\'t help very much': 'Заглавные буквы мало помогают. Лучше сделать пароль длиннее.',
+    'All-uppercase is almost as easy to guess as all-lowercase': 'Пароль из одних заглавных букв подобрать почти так же легко, как из маленьких.',
+    'Reversed words aren\'t much harder to guess': 'Слова задом наперёд подбирают почти так же быстро, как обычные.',
+    'Predictable substitutions like \'@\' instead of \'a\' don\'t help very much': 'Замены вроде @ вместо a или $ вместо s взломщики знают наизусть.',
+    'Use a longer keyboard pattern with more turns': 'Сделайте пароль длиннее и без простых дорожек по клавиатуре, вроде qwerty.',
+    'Avoid repeated words and characters': 'Не повторяйте одни и те же символы и слова.',
+    'Avoid sequences': 'Не берите подряд идущие символы с клавиатуры, вроде qwerty или 12345.',
+    'Avoid recent years': 'Не берите недавние годы.',
+    'Avoid years that are associated with you': 'Не берите годы и даты, которые связаны с вами. Например, год рождения.',
+    'Avoid dates and years that are associated with you': 'Не берите годы и даты, которые связаны с вами. Например, день рождения.'
 }
 
 const SUPERSCRIPT_DIGITS = {
@@ -69,16 +45,16 @@ const SUPERSCRIPT_DIGITS = {
     '5': '⁵', '6': '⁶', '7': '⁷', '8': '⁸', '9': '⁹'
 }
 
-function showError(err) {
-    textError(err, {
-        output: securityCheckOutputMain,
-        inputs: [
-            { element: securityCheckInputPassword, value: '' },
-        ]
-    })
-}
-
-inputWithEnter(securityCheckInputPassword, securityCheckButtonStart)
+const securityCheckInputPassword = document.getElementById('security_check_input')
+const securityCheckButtonStart = document.getElementById('security_check_start')
+const securityCheckButtonClear = document.getElementById('security_check_clear')
+const securityCheckOutputStrength = document.querySelector('#strenght_bar .strenght_bar_fill')
+const securityCheckOutputMain = document.getElementById('strenght_bar_caption')
+const securityCheckOutputEntropy = document.getElementById('security_check_entropy')
+const securityCheckOutputSlowhash = document.getElementById('security_check_slow_hash')
+const securityCheckOutputFasthash = document.getElementById('security_check_fast_hash')
+const securityCheckOutputAttemps = document.getElementById('security_check_attemps')
+const securityCheckOutputSuggestions = document.getElementById('suggestions_output')
 
 function getPluralForm(count, forms) {
     const absoluteCount = Math.abs(count) % 100
@@ -88,22 +64,6 @@ function getPluralForm(count, forms) {
     if (lastDigit > 1 && lastDigit < 5) return forms[1]
     if (lastDigit === 1) return forms[0]
     return forms[2]
-}
-
-function formatDuration(seconds) {
-    if (!isFinite(seconds)) return 'Невозможно взломать'
-    if (seconds >= 31557600000000) return 'Невозможно взломать'
-    if (seconds < 1) return 'Мгновенно'
-
-    for (const timeUnit of TIME_UNITS) {
-        if (seconds < timeUnit.maxSeconds) {
-            const value = Math.round(seconds / timeUnit.secondsInUnit)
-            if (value === 0) return 'Мгновенно'
-            return `${value} ${getPluralForm(value, timeUnit.forms)}` 
-        }
-    }
-
-    return 'Пароль невозможно взломать'
 }
 
 function getAttemptsPluralForm(count) {
@@ -116,10 +76,24 @@ function getAttemptsPluralForm(count) {
     return 'попыток'
 }
 
-function formatAttemptsCount(attempts) {
-    if (!isFinite(attempts)) return 'Невозможно взломать'
-    if (attempts > 1e25) return 'Невозможно взломать'
-    return formatLargeAttemptsNumber(attempts)
+function toSuperscript(value) {
+    return String(value).replace(/[0-9+\-]/g, character => SUPERSCRIPT_DIGITS[character] || character)
+}
+
+function formatDuration(seconds) {
+    if (!isFinite(seconds)) return 'Невозможно взломать'
+    if (seconds >= 31557600000000) return 'Невозможно взломать'
+    if (seconds < 1) return 'Мгновенно'
+
+    for (const timeUnit of TIME_UNITS) {
+        if (seconds < timeUnit.maxSeconds) {
+            const value = Math.round(seconds / timeUnit.secondsInUnit)
+            if (value === 0) return 'Мгновенно'
+            return `${value} ${getPluralForm(value, timeUnit.forms)}`
+        }
+    }
+
+    return 'Пароль невозможно взломать'
 }
 
 function formatLargeAttemptsNumber(attempts) {
@@ -150,8 +124,10 @@ function formatLargeAttemptsNumber(attempts) {
     return `${mantissaString} × 10${toSuperscript(exponent)} попыток`
 }
 
-function toSuperscript(value) {
-    return String(value).replace(/[0-9+\-]/g, character => SUPERSCRIPT_DIGITS[character] || character)
+function formatAttemptsCount(attempts) {
+    if (!isFinite(attempts)) return 'Невозможно взломать'
+    if (attempts > 1e25) return 'Невозможно взломать'
+    return formatLargeAttemptsNumber(attempts)
 }
 
 function translateFeedback(suggestions) {
@@ -162,18 +138,31 @@ function translateFeedback(suggestions) {
             parts.push(SUGGESTIONS[suggestion] || suggestion)
         }
     }
+
     return parts.join('\n')
 }
 
+function showError(err) {
+    textError(err, {
+        output: securityCheckOutputMain,
+        inputs: [
+            { element: securityCheckInputPassword, value: '' }
+        ]
+    })
+}
+
 function clearErrorState() {
-    [   securityCheckOutputMain,
+    const elements = [
+        securityCheckOutputMain,
         securityCheckOutputEntropy,
         securityCheckOutputSlowhash,
         securityCheckOutputFasthash,
         securityCheckOutputAttemps,
         securityCheckOutputSuggestions,
-        securityCheckInputPassword,
-    ].forEach(el => el.classList.remove('error'))
+        securityCheckInputPassword
+    ]
+
+    elements.forEach(el => el.classList.remove('error'))
 }
 
 function resetOutputs() {
@@ -202,6 +191,35 @@ function renderPasswordEntropy(password) {
     securityCheckOutputEntropy.textContent = `${entropy} ${getPluralForm(entropy, ['бит', 'бита', 'бит'])}`
 }
 
+function renderCrackTimes(crackTimesSeconds) {
+    securityCheckOutputFasthash.textContent = formatDuration(
+        crackTimesSeconds.offline_fast_hashing_1e10_per_second
+    )
+    securityCheckOutputSlowhash.textContent = formatDuration(
+        crackTimesSeconds.offline_slow_hashing_1e4_per_second
+    )
+}
+
+function renderResult(result) {
+    renderStrengthScore(result.score)
+    renderCrackTimes(result.crack_times_seconds)
+
+    const suggestions = result.feedback?.suggestions ?? []
+
+    securityCheckOutputSuggestions.textContent = translateFeedback(suggestions)
+    securityCheckOutputAttemps.textContent = formatAttemptsCount(result.guesses)
+
+    appear([
+        securityCheckOutputAttemps,
+        securityCheckOutputEntropy,
+        securityCheckOutputFasthash,
+        securityCheckOutputMain,
+        securityCheckOutputSlowhash,
+        securityCheckOutputStrength,
+        securityCheckOutputSuggestions
+    ])
+}
+
 async function checkPasswordStrength() {
     const passwordValue = securityCheckInputPassword.value
 
@@ -211,7 +229,7 @@ async function checkPasswordStrength() {
     }
 
     if (passwordValue.length > MAX_PASSWORD_LENGTH) {
-        showError(`Ошибка: пароль слишком длинный`)
+        showError('Ошибка: пароль слишком длинный')
         return
     }
 
@@ -224,36 +242,15 @@ async function checkPasswordStrength() {
     renderPasswordEntropy(passwordValue)
 
     try {
-        const zxcvbnResult = await zxcvbn(passwordValue)
-        renderStrengthScore(zxcvbnResult.score)
-
-        const crackTimesSeconds = zxcvbnResult.crack_times_seconds
-        securityCheckOutputFasthash.textContent = formatDuration(
-            crackTimesSeconds.offline_fast_hashing_1e10_per_second
-        )
-        securityCheckOutputSlowhash.textContent = formatDuration(
-            crackTimesSeconds.offline_slow_hashing_1e4_per_second
-        )
-
-        const guessedAttempts = zxcvbnResult.guesses
-        const suggestions = zxcvbnResult.feedback?.suggestions ?? []
-
-        securityCheckOutputSuggestions.textContent = translateFeedback(suggestions)
-        securityCheckOutputAttemps.textContent = formatAttemptsCount(guessedAttempts)
-
-        appear([securityCheckOutputAttemps, 
-                securityCheckOutputEntropy, 
-                securityCheckOutputFasthash, 
-                securityCheckOutputMain, 
-                securityCheckOutputSlowhash, 
-                securityCheckOutputStrength, 
-                securityCheckOutputSuggestions])
-
+        const result = await zxcvbn(passwordValue)
+        renderResult(result)
     } catch (error) {
         console.error('Ошибка проверки пароля:', error)
         showError(`Ошибка: ${error}`)
     }
 }
+
+inputWithEnter(securityCheckInputPassword, securityCheckButtonStart)
 
 securityCheckButtonStart.addEventListener('click', checkPasswordStrength)
 securityCheckButtonClear.addEventListener('click', resetAll)
